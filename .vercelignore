@@ -1,0 +1,7 @@
+# Código fuente del wireframe de Vibra (proyecto Vite/React de Figma Make).
+# No se publica: el portafolio usa la versión compilada de assets/prototipo-vibra/.
+# Si Vercel lo ve, lo detecta como "el proyecto" y publica solo el wireframe.
+assets/wireframe - vibra
+
+# Documentación interna
+docs
