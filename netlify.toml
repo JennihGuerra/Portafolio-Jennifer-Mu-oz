@@ -28,6 +28,18 @@
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
 
+# Maquetas de Óptica Erredos: se muestran dentro de un iframe en
+# proyectos/proyecto-2.html (mismo sitio). Con DENY quedarían en blanco.
+[[headers]]
+  for = "/maqueta-erredos/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/maqueta-erredos-final/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+
 [[redirects]]
   from = "/*"
   to = "/404.html"

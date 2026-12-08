@@ -717,9 +717,11 @@
         </ul>
       </div>
 
-      <form class="contact__form" id="contactForm" name="contacto" method="POST" data-netlify="true" netlify-honeypot="empresa" data-animate data-animate-delay="1">
-        <input type="hidden" name="form-name" value="contacto">
-        <p class="hp-field"><label>No llenar: <input name="empresa"></label></p>
+      <!-- Formulario de contacto vía Formspree (funciona en Vercel, Netlify o cualquier hosting estático).
+           Para activarlo: reemplazar TU_ID_FORMSPREE por el código del formulario creado en formspree.io. -->
+      <form class="contact__form" id="contactForm" name="contacto" action="https://formspree.io/f/TU_ID_FORMSPREE" method="POST" data-animate data-animate-delay="1">
+        <input type="hidden" name="_subject" value="Nuevo mensaje desde el portafolio">
+        <p class="hp-field"><label>No llenar: <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
 
         <div class="form-field">
           <label for="nombre">Nombre</label>

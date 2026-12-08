@@ -262,18 +262,11 @@
     if (e.key === 'Escape') closeRecommendation();
   });
 
-  /* ---------- 12. Formulario de contacto (Netlify Forms + AJAX) ---------- */
+  /* ---------- 12. Formulario de contacto (Formspree + AJAX) ----------
+     Envía a la URL del atributo action del formulario (formspree.io).
+     Solo muestra "enviado" si Formspree responde OK; si no, muestra error. */
   var contactForm = document.getElementById('contactForm');
   var formStatus = document.getElementById('formStatus');
-
-  function encodeFormData(form) {
-    var data = new FormData(form);
-    return Array.from(data.entries())
-      .map(function (pair) {
-        return encodeURIComponent(pair[0]) + '=' + encodeURIComponent(pair[1]);
-      })
-      .join('&');
-  }
 
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
@@ -292,12 +285,13 @@
       formStatus.textContent = 'Enviando…';
       formStatus.className = 'form-status';
 
-      fetch('/', {
+      fetch(contactForm.action, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: encodeFormData(contactForm)
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(contactForm)
       })
-        .then(function () {
+        .then(function (res) {
+          if (!res.ok) throw new Error('Error ' + res.status);
           formStatus.textContent = '¡Gracias! Tu mensaje fue enviado, te responderé pronto.';
           formStatus.className = 'form-status is-success';
           contactForm.reset();
