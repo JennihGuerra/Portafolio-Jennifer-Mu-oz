@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tapp — Caja Los Andes | UX / Product Design · Jennifer Muñoz</title>
-<meta name="description" content="Case study personal e independiente de UX / Product Design sobre Tapp, la tarjeta prepago digital de Caja Los Andes: research, hipótesis y oportunidades de intervención en transferencias y créditos.">
+<title>Óptica Erredos — Case Study UX/UI · Product Design | Jennifer Muñoz</title>
+<meta name="description" content="Case study de product design: propuesta de experiencia digital para Óptica Erredos, una óptica local de Puerto Montt — discovery, benchmarking, arquitectura de información y decisiones de producto.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-25..0&display=swap">
 
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -57,8 +58,11 @@
 
 <main id="main" class="project-detail">
 
-  <!-- Barra fija "Volver a proyectos" -->
-  <div class="tapp-back-bar">
+  <!-- Barra fija "Volver a proyectos" — mismo patrón que Vibra / Medical 360:
+       vive fuera del hero para que la separación respecto al menú del sitio
+       sea la misma en todas las páginas de proyecto, en vez de empujarse con
+       el padding-top del hero. -->
+  <div class="project-case-controls">
     <div class="container">
       <a href="../index.html#proyectos" class="btn btn--ghost btn--sm btn--back">
         <span class="material-symbols-outlined">arrow_back</span>
@@ -68,530 +72,748 @@
   </div>
 
   <!-- HERO -->
-  <section class="project-hero tapp-hero">
+  <section class="project-hero">
     <div class="container">
-      <p class="eyebrow">UX / Product Design · Fintech</p>
-      <h1 class="section-title" data-animate data-animate-delay="1">No rediseñar Tapp completa: identificar dónde intervenir.</h1>
-      <p class="section-lead" data-animate data-animate-delay="2">Tapp es la tarjeta prepago digital de Caja Los Andes. Este proyecto busca identificar dónde intervenir para reducir esfuerzo y aumentar el control en momentos financieros relevantes — sin rediseñar el producto completo.</p>
+      <div class="project-hero__media project-hero__media--img project-hero__media--responsive" data-animate data-animate-delay="1" style="margin-bottom:40px;">
+        <picture>
+          <source media="(max-width: 600px)" srcset="../assets/img/proyecto-2-portada-mobile.png">
+          <img src="../assets/img/proyecto-2-portada-desktop.png" alt="Logotipo de Óptica Erredos">
+        </picture>
+      </div>
+
+      <p class="eyebrow">UX / Product Design · Retail óptico</p>
+      <h1 class="section-title" data-animate data-animate-delay="1">Entender el negocio para diseñar la experiencia correcta.</h1>
+      <p class="section-lead" data-animate data-animate-delay="2">Óptica Erredos es una óptica local de Puerto Montt, Chile. Este proyecto propone una experiencia digital que complemente su operación presencial, facilite el contacto con clientes y abra nuevas oportunidades comerciales.</p>
 
       <div class="pd-hero-tags" data-animate data-animate-delay="2">
-        <span class="pd-hero-tag">Fintech</span>
+        <span class="pd-hero-tag">Retail óptico</span>
         <span class="pd-hero-tag">Product Design</span>
         <span class="pd-hero-tag">UX Research</span>
-        <span class="pd-hero-tag">Caja Los Andes</span>
+        <span class="pd-hero-tag">Proyecto para cliente real</span>
       </div>
 
       <div class="project-detail__meta" data-animate data-animate-delay="3">
-        <div><strong>Rol</strong><span>UX / Product Design</span></div>
-        <div class="is-pending"><strong>Estado</strong><span>Research y definición de alcance · 2026</span></div>
-        <div><strong>Responsabilidades</strong><span>UX Research · Priorización · Problem Framing · Product Design</span></div>
-        <div><strong>Herramientas</strong><span>Figma · FigJam</span></div>
-      </div>
-
-      <div class="project-hero__media" data-animate data-animate-delay="4">
-        <span class="material-symbols-outlined">credit_card</span>
+        <div><strong>Rol</strong><span>Product Designer / UX-UI Designer</span></div>
+        <div><strong>Ubicación</strong><span>Puerto Montt, Chile</span></div>
+        <div><strong>Participación</strong><span>Discovery · research · arquitectura · UI · evaluación heurística</span></div>
+        <div><strong>Herramientas</strong><span>Figma · Claude</span></div>
       </div>
     </div>
   </section>
 
-  <!-- Nota de transparencia -->
+  <!-- Nota de contexto del proyecto -->
   <section class="pd-section" style="padding-block:40px 56px;">
     <div class="container pd-section__inner">
       <div class="pd-confidential" data-animate>
-        <span class="material-symbols-outlined">info</span>
-        <p>Este es un proyecto personal e independiente de UX / Product Design, no desarrollado ni encargado por Caja Los Andes. Se construye a partir de información pública (sitio oficial, tiendas de aplicaciones, reseñas públicas) y de pantallas de Tapp observadas durante el proyecto. No reemplaza ni representa investigación interna de la empresa — las fuentes utilizadas están documentadas al final de este case (sección 18).</p>
+        <span class="material-symbols-outlined">storefront</span>
+        <p>Este es un proyecto real para un cliente: Óptica Erredos, un negocio local de Puerto Montt. Trabajé junto al dueño del local, quien aportó la información sobre la operación y los objetivos del proyecto, y junto a un desarrollador que colaboró revisando la factibilidad técnica de las funcionalidades propuestas. Este case documenta el proceso real de discovery, investigación y diseño de la primera versión de la propuesta.</p>
       </div>
     </div>
   </section>
 
-  <!-- 01 · QUÉ ES TAPP -->
-  <section class="pd-section pd-section--alt" id="que-es-tapp">
+  <!-- 01 · CONTEXTO DEL NEGOCIO -->
+  <section class="pd-section pd-section--alt" id="contexto-negocio">
     <div class="container pd-section__inner">
-      <p class="pd-kicker"><span class="material-symbols-outlined">info</span>01 · Qué es Tapp</p>
-      <h2 class="pd-heading" data-animate>Un producto financiero que ya resuelve mucho</h2>
-      <p class="pd-lead" data-animate data-animate-delay="1">Tapp es la tarjeta prepago digital de Caja Los Andes. Su propuesta actual se centra en ordenar y controlar los gastos, realizar transferencias, pagar cuentas, comprar en comercios nacionales e internacionales, retirar dinero, acceder a beneficios y utilizar servicios financieros asociados.</p>
-      <p class="pd-lead" data-animate data-animate-delay="2">El sitio oficial de Tapp destaca transferencias a todos los bancos y entre Tapp, pago de cuentas, ordenamiento de gastos por categoría, compras, tarjeta física, giros y servicios como remesas.</p>
-
-      <blockquote class="pd-quote" data-animate data-animate-delay="3">“Tarjeta prepago digital para controlar y ordenar el dinero de tus gastos.”<span>Posicionamiento actual · tapp.cl</span></blockquote>
+      <p class="pd-kicker"><span class="material-symbols-outlined">storefront</span>01 · Contexto del negocio</p>
+      <h2 class="pd-heading" data-animate>Una óptica local que quería dejar de depender solo de la calle</h2>
+      <p class="pd-lead" data-animate data-animate-delay="1">Óptica Erredos comercializa armazones y lentes ópticos, y ofrece atención visual mediante una tecnóloga, además de reparaciones y ajustes.</p>
+      <p class="pd-lead" data-animate data-animate-delay="2">Su captación de clientes dependía principalmente del trabajo presencial de dos personas en terreno. Esta modalidad presentaba una limitación importante: durante los días de lluvia, la captación disminuía considerablemente, afectando las oportunidades de contacto y venta.</p>
+      <p class="pd-lead" data-animate data-animate-delay="3">El negocio tenía una presencia digital limitada y buscaba ampliar su alcance, dar mayor visibilidad a sus productos y servicios, y desarrollar nuevas oportunidades comerciales — incluyendo fortalecer el área de convenios y operativos ópticos para empresas.</p>
 
       <ul class="pd-list" data-animate data-animate-delay="4">
-        <li><span class="material-symbols-outlined">credit_card</span><span><strong>Producto —</strong> Tarjeta prepago digital de Caja Los Andes.</span></li>
-        <li><span class="material-symbols-outlined">tune</span><span><strong>Propuesta —</strong> Control y orden de los gastos.</span></li>
-        <li><span class="material-symbols-outlined">sync_alt</span><span><strong>Transferencias —</strong> A todos los bancos y entre Tapp.</span></li>
-        <li><span class="material-symbols-outlined">receipt_long</span><span><strong>Pagos —</strong> Pago de cuentas desde la app.</span></li>
-        <li><span class="material-symbols-outlined">account_balance</span><span><strong>Créditos —</strong> Simulación / acceso a crédito Caja Los Andes y depósito directo en Tapp.</span></li>
-        <li><span class="material-symbols-outlined">savings</span><span><strong>Ahorro —</strong> Tapp incluye una experiencia de ahorro / inversión.</span></li>
-        <li><span class="material-symbols-outlined">redeem</span><span><strong>Beneficios —</strong> Convenios y promociones.</span></li>
-        <li><span class="material-symbols-outlined">support_agent</span><span><strong>Canales —</strong> App + soporte / canales de ayuda.</span></li>
+        <li><span class="material-symbols-outlined">visibility</span><span><strong>Productos —</strong> Armazones y lentes ópticos.</span></li>
+        <li><span class="material-symbols-outlined">medical_services</span><span><strong>Atención visual —</strong> Evaluaciones con tecnóloga, reparaciones y ajustes.</span></li>
+        <li><span class="material-symbols-outlined">directions_walk</span><span><strong>Captación —</strong> Principalmente presencial, en terreno.</span></li>
+        <li><span class="material-symbols-outlined">rainy</span><span><strong>Limitación —</strong> Los días de lluvia reducían la captación presencial.</span></li>
+        <li><span class="material-symbols-outlined">handshake</span><span><strong>Interés de crecimiento —</strong> Convenios y operativos ópticos para empresas.</span></li>
       </ul>
     </div>
   </section>
 
-  <!-- 02 · INFORMACIÓN QUE DEBEMOS RESPETAR -->
-  <section class="pd-section" id="informacion-a-respetar">
+  <!-- 02 · EL DESAFÍO -->
+  <section class="pd-section" id="desafio">
     <div class="container pd-section__inner">
-      <p class="pd-kicker"><span class="material-symbols-outlined">verified</span>02 · Información actual que debemos respetar</p>
+      <p class="pd-kicker"><span class="material-symbols-outlined">flag</span>02 · El desafío</p>
+      <h2 class="pd-heading" data-animate>La pregunta que guió el proyecto</h2>
+      <div class="pd-research-question" data-animate data-animate-delay="1">
+        <span>Pregunta de producto</span>
+        <strong>¿Cómo podríamos crear una experiencia digital que permita a las personas descubrir los productos y servicios de Erredos, facilitar el contacto y la reserva de atención, y abrir nuevas oportunidades comerciales para el negocio?</strong>
+      </div>
+      <p class="pd-lead" style="margin-top:24px;" data-animate data-animate-delay="2">La solución debía ser sencilla, responsive, orientada a dispositivos móviles y coherente con las capacidades operativas de una óptica local — sin prometer infraestructura que el negocio no podía sostener.</p>
+    </div>
+  </section>
+
+  <!-- 03 · DISCOVERY E INVESTIGACIÓN -->
+  <section class="pd-section pd-section--alt" id="discovery">
+    <div class="container pd-section__inner">
+      <p class="pd-kicker"><span class="material-symbols-outlined">travel_explore</span>03 · Discovery e investigación</p>
+      <div class="pd-evidence-row"><span class="pd-evidence-tag pd-evidence-tag--desk"><span class="material-symbols-outlined">forum</span>Discovery con el dueño del negocio</span></div>
+      <h2 class="pd-heading" data-animate>Entender la operación antes de diseñar una pantalla</h2>
+      <p class="pd-lead" data-animate data-animate-delay="1">El proyecto comenzó con conversaciones con el dueño del local para comprender cómo captaban clientes, cómo funcionaba la atención presencial, qué productos y servicios ofrecían, qué dificultades operativas tenían, qué oportunidades de crecimiento identificaban y qué necesitaban comunicar digitalmente.</p>
+
+      <div class="pd-triad" data-animate data-animate-delay="2">
+        <div class="pd-triad__card"><h3><span class="material-symbols-outlined">storefront</span>Comercial</h3><p>Dependencia de la captación presencial y necesidad de ampliar los canales de contacto.</p></div>
+        <div class="pd-triad__card"><h3><span class="material-symbols-outlined">settings</span>Operacional</h3><p>Necesidad de explicar mejor los servicios, facilitar las solicitudes de atención y organizar el seguimiento de clientes.</p></div>
+        <div class="pd-triad__card"><h3><span class="material-symbols-outlined">trending_up</span>Crecimiento</h3><p>Interés en desarrollar convenios y operativos ópticos para empresas, sin contar todavía con un proceso digital de captación definido.</p></div>
+      </div>
+
+      <p class="pd-note" data-animate data-animate-delay="3">El discovery inicial se realizó directamente con el dueño del negocio. No se realizaron entrevistas con clientes finales ni investigación cuantitativa en esta etapa.</p>
+    </div>
+  </section>
+
+  <!-- 04 · BENCHMARKING -->
+  <section class="pd-section" id="benchmark">
+    <div class="container pd-section__inner pd-section__inner--wide">
+      <p class="pd-kicker"><span class="material-symbols-outlined">query_stats</span>04 · Benchmarking</p>
       <div class="pd-evidence-row"><span class="pd-evidence-tag pd-evidence-tag--desk"><span class="material-symbols-outlined">travel_explore</span>Desk research</span></div>
-      <h2 class="pd-heading" data-animate>Separar hechos verificables de hipótesis</h2>
-      <p class="pd-lead" data-animate data-animate-delay="1">Esta sección es clave porque el case debe evitar afirmar que Tapp carece de una funcionalidad si esa funcionalidad existe en otro nivel del ecosistema.</p>
-      <ul class="pd-list" data-animate data-animate-delay="2">
-        <li><span class="material-symbols-outlined">check_circle</span><span>Tapp permite transferencias nacionales; actualmente declara sin límite de número de movimientos, con máximo de $250.000 para la primera transacción y $5.000.000 diarios.</span></li>
-        <li><span class="material-symbols-outlined">check_circle</span><span>Tapp permite pagar cuentas desde la app.</span></li>
-        <li><span class="material-symbols-outlined">check_circle</span><span>Tapp declara que el crédito Caja Los Andes puede simularse y recibirse directamente en la cuenta Tapp.</span></li>
-        <li><span class="material-symbols-outlined">check_circle</span><span>Caja Los Andes tiene además una app propia que actualmente declara permitir ver el estado del crédito y el pago de cuotas asociadas.</span></li>
-        <li><span class="material-symbols-outlined">check_circle</span><span>Caja Los Andes informa que el crédito social utiliza descuento por planilla como mecanismo de pago en determinados productos/colectivos, y que existen medios alternativos cuando no se realiza el descuento.</span></li>
-      </ul>
-      <blockquote class="pd-quote" data-animate data-animate-delay="3">El problema no se formula como “Caja Los Andes no permite ver créditos”, sino como una oportunidad para investigar la continuidad de esa información y gestión dentro de Tapp.<span>Encuadre del problema</span></blockquote>
-    </div>
-  </section>
-
-  <!-- 03 · AUDITORÍA -->
-  <section class="pd-section pd-section--alt" id="auditoria">
-    <div class="container pd-section__inner pd-section__inner--wide">
-      <p class="pd-kicker"><span class="material-symbols-outlined">fact_check</span>03 · Auditoría de la Tapp observada</p>
-      <h2 class="pd-heading" data-animate>Qué observamos, pantalla por pantalla</h2>
-      <p class="pd-lead" data-animate data-animate-delay="1">La auditoría se realizó sobre las pantallas de Tapp compartidas durante el proyecto. Estas observaciones sirven como punto de partida y no sustituyen la investigación con usuarios.</p>
+      <h2 class="pd-heading" data-animate>Qué patrones vale la pena observar, no copiar</h2>
+      <p class="pd-lead" data-animate data-animate-delay="1">Se analizaron cuatro referentes: GMO, Rotter &amp; Krauss, Econópticas y Chile Suplementos — esta última utilizada como referencia funcional de patrones de filtros, catálogo y promociones, no como óptica.</p>
 
       <div class="pd-heuristics" data-animate data-animate-delay="2">
         <table class="pd-heuristics__table">
-          <thead><tr><th>Pantalla / área</th><th>Qué observamos</th><th>Decisión</th></tr></thead>
+          <thead><tr><th>Criterio</th><th>Qué observamos</th></tr></thead>
           <tbody>
-            <tr><td>Inicio / acceso</td><td>Saludo personalizado, ingreso, cambio de usuario y accesos rápidos.</td><td>Contexto; no es foco.</td></tr>
-            <tr><td>Home</td><td>Mi cuenta Tapp, saldo, movimientos, Recargar, Pagar, bip!QR, Beneficios, Salud financiera, accesos inferiores.</td><td>Punto de entrada para nuestras propuestas.</td></tr>
-            <tr><td>Salud financiera</td><td>Resumen mensual y gastos por categoría.</td><td>Ya existe; no rediseñar salvo que el research lo conecte con el problema.</td></tr>
-            <tr><td>Recargar</td><td>Carga desde app, transferencia desde otro banco y Sencillito.</td><td>Fuera de alcance.</td></tr>
-            <tr><td>Pago de cuentas</td><td>Alta y pago de servicios.</td><td>Fuera de alcance.</td></tr>
-            <tr><td>bip!QR</td><td>Flujo de transporte / pago asociado a bip!QR.</td><td>Fuera de alcance.</td></tr>
-            <tr><td>Beneficios</td><td>Beneficios, convenios y promociones.</td><td>Fuera de alcance.</td></tr>
-            <tr><td>Mi cuenta</td><td>Datos, claves, información, ayuda y cierre de sesión.</td><td>Fuera de alcance.</td></tr>
-            <tr><td>Transferir</td><td>Contactos guardados, búsqueda, agregar persona y menú por contacto.</td><td>Foco 1.</td></tr>
-            <tr><td>Tarjetas</td><td>Visualización, datos, bloqueo y opciones.</td><td>Fuera de alcance.</td></tr>
-            <tr><td>Mis ahorros</td><td>Experiencia de ahorro / inversión asociada a SoyFocus.</td><td>Fuera de alcance.</td></tr>
+            <tr><td>Navegación y arquitectura de información</td><td>Estructuras simples, con acceso directo a catálogo y servicios.</td></tr>
+            <tr><td>Presentación de productos</td><td>Fichas con variantes, precio y llamado a la acción claro.</td></tr>
+            <tr><td>Filtros y categorías</td><td>Filtros por tipo, género y forma — patrón observado en Chile Suplementos.</td></tr>
+            <tr><td>Jerarquía de contenidos</td><td>El catálogo suele concentrar el protagonismo de la página.</td></tr>
+            <tr><td>Llamados a la acción</td><td>Contacto directo (WhatsApp, formulario) junto a cada producto o servicio.</td></tr>
+            <tr><td>Experiencia móvil</td><td>Navegación adaptada, con accesos simplificados.</td></tr>
+            <tr><td>Acceso a servicios y contacto</td><td>Con distinta visibilidad según el referente — no siempre protagonista.</td></tr>
           </tbody>
         </table>
       </div>
 
-      <blockquote class="pd-quote" data-animate data-animate-delay="3">No reconstruir Tapp completa. Solo diseñar pantallas directamente afectadas por los journeys investigados y las mínimas necesarias para dar contexto.<span>Regla de alcance</span></blockquote>
+      <p class="pd-benchmark__col-title" style="margin-top:28px;">Conclusión</p>
+      <p class="pd-lead" data-animate data-animate-delay="3">Erredos necesitaba una experiencia que no estuviera centrada exclusivamente en la exhibición de productos: también debía dar protagonismo a los servicios, la agenda de atención visual y las oportunidades de convenios.</p>
     </div>
   </section>
 
-  <!-- 04 · ALCANCE DE DISEÑO DEL PROTOTIPO -->
-  <section class="pd-section" id="alcance-prototipo">
-    <div class="container pd-section__inner pd-section__inner--wide">
-      <p class="pd-kicker"><span class="material-symbols-outlined">crop</span>04 · Alcance de diseño del prototipo</p>
-      <h2 class="pd-heading" data-animate>Qué vamos a construir — y qué no</h2>
-      <p class="pd-lead" data-animate data-animate-delay="1">El prototipo no reconstruye Tapp completa: se concentra en las pantallas directamente afectadas por los journeys investigados, más el mínimo necesario para dar contexto.</p>
-
-      <div class="pd-heuristics" data-animate data-animate-delay="2">
-        <table class="pd-heuristics__table">
-          <thead><tr><th>Área</th><th>Construir</th><th>No construir</th></tr></thead>
-          <tbody>
-            <tr><td>Base</td><td>Home y elementos mínimos de navegación/contexto.</td><td>Toda la app.</td></tr>
-            <tr><td>Transferencias</td><td>Transferir, destinatarios, agregar destinatario, solución validada, verificación y acceso a frecuentes/favoritos si corresponde.</td><td>Otros journeys de Tapp.</td></tr>
-            <tr><td>Créditos</td><td>Entrada a Mis créditos, resumen, detalle, cuotas y acción validada.</td><td>Toda la gestión de Caja Los Andes.</td></tr>
-            <tr><td>Login</td><td>Opcional; solo si ayuda a contextualizar el prototipo.</td><td>Flujos completos de autenticación.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="pd-note">“Mis créditos” y el acceso a frecuentes/favoritos aparecen aquí como posibles pantallas a construir, no como soluciones decididas — su diseño final depende de lo que confirme el research de la sección 05.</p>
-    </div>
-  </section>
-
-  <!-- 05 · OPORTUNIDADES INICIALES -->
+  <!-- 05 · HALLAZGOS Y OPORTUNIDADES -->
   <section class="pd-section pd-section--alt" id="oportunidades">
+    <div class="container pd-section__inner">
+      <p class="pd-kicker"><span class="material-symbols-outlined">lightbulb</span>05 · Hallazgos y oportunidades</p>
+      <h2 class="pd-heading" data-animate>Cuatro oportunidades orientaron la solución</h2>
+      <div class="pd-insight-grid pd-insight-grid--four" data-animate data-animate-delay="1">
+        <div class="pd-insight" data-animate>
+          <span class="pd-insight__num">01</span>
+          <h3>Visibilidad digital</h3>
+          <p>Dar visibilidad al negocio y reducir su dependencia exclusiva de la captación presencial.</p>
+        </div>
+        <div class="pd-insight" data-animate data-animate-delay="1">
+          <span class="pd-insight__num">02</span>
+          <h3>Catálogo organizado</h3>
+          <p>Facilitar la exploración de productos mediante un catálogo con categorías y filtros.</p>
+        </div>
+        <div class="pd-insight" data-animate data-animate-delay="2">
+          <span class="pd-insight__num">03</span>
+          <h3>Servicios y agenda</h3>
+          <p>Simplificar el acceso a los servicios y a la agenda de atención visual.</p>
+        </div>
+        <div class="pd-insight" data-animate data-animate-delay="3">
+          <span class="pd-insight__num">04</span>
+          <h3>Canal para empresas</h3>
+          <p>Crear un canal de contacto para empresas interesadas en convenios y operativos.</p>
+        </div>
+      </div>
+      <p class="pd-lead" style="margin-top:24px;" data-animate data-animate-delay="4">Estas cuatro oportunidades orientaron directamente la arquitectura de información y las decisiones de producto de las siguientes secciones.</p>
+    </div>
+  </section>
+
+  <!-- 06 · ARQUITECTURA DE INFORMACIÓN -->
+  <section class="pd-section" id="arquitectura-informacion">
     <div class="container pd-section__inner pd-section__inner--wide">
-      <p class="pd-kicker"><span class="material-symbols-outlined">explore</span>05 · Oportunidades iniciales</p>
-      <div class="pd-evidence-row"><span class="pd-evidence-tag pd-evidence-tag--hipotesis"><span class="material-symbols-outlined">science</span>Hipótesis — sin validar</span></div>
-      <h2 class="pd-heading" data-animate>Dos momentos con potencial de fricción</h2>
-      <p class="pd-lead" data-animate data-animate-delay="1">La auditoría abrió dos oportunidades para investigar. Son genuinamente abiertas: el research podría confirmar una, las dos, o ninguna — y podría revelar algo distinto.</p>
+      <p class="pd-kicker"><span class="material-symbols-outlined">account_tree</span>06 · Arquitectura de información</p>
+      <h2 class="pd-heading" data-animate>Cinco secciones, cada una con un propósito</h2>
+      <p class="pd-lead" data-animate data-animate-delay="1">La propuesta se estructuró en cinco secciones. "Quiénes somos" fue solicitada por el cliente — mi propuesta fue darle un rol dentro de la experiencia, ayudando a transmitir cercanía y confianza.</p>
+
+      <div class="erredos-ia-diagram" data-animate data-animate-delay="2">
+        <img src="../assets/img/proyecto-2-arquitectura.png" alt="Arquitectura de información completa de Óptica Erredos: cinco secciones (Inicio, Quiénes somos, Productos, Servicios, Convenios) con su contenido, contacto transversal y contacto rápido desde cualquier sección">
+      </div>
+      <p class="pd-note" data-animate data-animate-delay="3">Diagrama realizado en Figma.</p>
+    </div>
+  </section>
+
+  <!-- 07 · DECISIONES DE DISEÑO Y FUNCIONALIDADES -->
+  <section class="pd-section pd-section--alt" id="decisiones-funcionalidades">
+    <div class="container pd-section__inner pd-section__inner--wide">
+      <p class="pd-kicker"><span class="material-symbols-outlined">tune</span>07 · Decisiones de diseño y funcionalidades</p>
+      <h2 class="pd-heading" data-animate>Qué se construyó, y por qué</h2>
+      <p class="pd-lead" data-animate data-animate-delay="1">Cada funcionalidad responde a una necesidad detectada durante el discovery y el benchmarking — no son pantallas aisladas, sino decisiones de producto.</p>
 
       <div class="pd-decisions" style="margin-top:32px;" data-animate data-animate-delay="2">
+
         <div class="pd-decision">
           <span class="pd-decision__num">01</span>
           <div>
-            <h3>Transferencias</h3>
-            <div class="pd-research-question" style="margin-top:0;">
-              <span>Pregunta de producto</span>
-              <strong style="font-size:clamp(18px,2.2vw,24px);">¿Cómo podemos reducir el esfuerzo necesario para encontrar, agregar y volver a transferir a un destinatario en Tapp?</strong>
+            <h3>Catálogo curado de productos</h3>
+            <div class="pd-decision__grid pd-decision__grid--2">
+              <div><span>Necesidad detectada</span><p>Erredos cuenta con aproximadamente 500 armazones — mostrar todo el inventario de inmediato sobrecargaría la exploración.</p></div>
+              <div><span>Decisión de diseño</span><p>Mostrar inicialmente los 50 modelos más vendidos, con filtros, fichas de producto y variantes de color.</p></div>
+              <div><span>Cómo funciona</span><p>Cuando una persona contacta a la óptica, el equipo puede orientarla y mostrarle un catálogo más amplio según sus necesidades — por eso cada ficha incluye consulta directa por WhatsApp.</p></div>
+              <div><span>Valor esperado</span><p>Explorar sin perderse entre cientos de opciones, y resolver la compra con asesoría personalizada en vez de un checkout online.</p></div>
             </div>
-            <div class="pd-decision__grid pd-decision__grid--2" style="margin-top:18px;">
-              <div><span>Observación inicial</span><p>La pantalla observada para agregar una cuenta solicita ingreso manual de información bancaria. La lista de contactos permite buscar destinatarios guardados, pero no observamos una priorización clara de contactos frecuentes/favoritos.</p></div>
-              <div><span>Hipótesis</span><p>El ingreso manual de información y la falta de priorización de destinatarios frecuentes podrían aumentar el esfuerzo necesario para realizar transferencias cotidianas.</p></div>
-            </div>
-            <p class="pd-benchmark__col-title" style="margin-top:22px;">Soluciones a validar — no decididas</p>
-            <ul class="pd-benchmark__list">
-              <li>Reconocimiento simplificado de un usuario Tapp.</li>
-              <li>Pegar / importar datos bancarios desde otra aplicación.</li>
-              <li>Escaneo de QR compatible.</li>
-              <li>Favoritos explícitos.</li>
-              <li>Destinatarios frecuentes derivados del comportamiento, sin convertirlos automáticamente en favoritos.</li>
-            </ul>
+            <p class="pd-note" style="margin-top:16px;">La propuesta no incluye carrito ni pagos online: es un catálogo consultivo, no un e-commerce incompleto.</p>
           </div>
         </div>
 
         <div class="pd-decision">
           <span class="pd-decision__num">02</span>
           <div>
-            <h3>Créditos</h3>
-            <div class="pd-research-question" style="margin-top:0;">
-              <span>Pregunta de producto</span>
-              <strong style="font-size:clamp(18px,2.2vw,24px);">¿Cómo podemos dar mayor continuidad y control al usuario después de recibir o gestionar un crédito asociado a Tapp?</strong>
+            <h3>Agenda digital de atención visual</h3>
+            <div class="pd-decision__grid pd-decision__grid--2">
+              <div><span>Necesidad detectada</span><p>Reservar una atención visual dependía de coordinación presencial o telefónica.</p></div>
+              <div><span>Decisión de diseño</span><p>El usuario selecciona directamente un día y horario disponible, e ingresa nombre, apellido, correo, teléfono y rango de edad del paciente.</p></div>
+              <div><span>Cómo funciona</span><p>Ver el flujo propuesto más abajo: de la selección de hora al contacto posterior del equipo.</p></div>
+              <div><span>Valor esperado</span><p>Reservar una hora sin depender de una llamada, y dar al equipo de Erredos los datos necesarios para preparar la atención.</p></div>
             </div>
-            <p class="pd-lead" style="margin-top:18px; font-size:15px;"><strong>Observación inicial:</strong> Tapp promociona y permite simular crédito Caja Los Andes y recibirlo directamente en la cuenta Tapp. El ecosistema Caja Los Andes dispone, por su parte, de información de estado y cuotas en su propia app. Esto abre una oportunidad para investigar si la gestión del crédito se siente fragmentada entre productos/canales.</p>
-            <p class="pd-lead" style="margin-top:12px; font-size:15px;"><strong>Hipótesis:</strong> los usuarios con créditos asociados a Tapp podrían necesitar mayor visibilidad y autonomía para comprender su deuda y actuar cuando el pago habitual no ocurre.</p>
-            <p class="pd-benchmark__col-title" style="margin-top:22px;">Dimensiones a investigar</p>
-            <div class="pd-triad" style="margin-top:14px;">
-              <div class="pd-triad__card"><h3><span class="material-symbols-outlined">visibility</span>Visibilidad</h3><p>Monto pendiente, cuotas pagadas/restantes, próxima cuota.</p></div>
-              <div class="pd-triad__card"><h3><span class="material-symbols-outlined">tune</span>Control</h3><p>Estado del crédito, historial y claridad sobre el pago.</p></div>
-              <div class="pd-triad__card"><h3><span class="material-symbols-outlined">bolt</span>Acción</h3><p>Qué hacer cuando el descuento no ocurre: pago manual o prepago, según las reglas reales del producto.</p></div>
+
+            <p class="pd-benchmark__col-title" style="margin-top:22px;">Flujo propuesto</p>
+            <div class="pd-flow" style="margin-top:14px;">
+              <div class="pd-flow__step pd-flow__step--start"><span class="material-symbols-outlined">event</span>Día y hora</div>
+              <span class="material-symbols-outlined pd-flow__arrow">arrow_forward</span>
+              <div class="pd-flow__step"><span class="material-symbols-outlined">person</span>Datos personales</div>
+              <span class="material-symbols-outlined pd-flow__arrow">arrow_forward</span>
+              <div class="pd-flow__step"><span class="material-symbols-outlined">event_available</span>Reserva registrada</div>
+              <span class="material-symbols-outlined pd-flow__arrow">arrow_forward</span>
+              <div class="pd-flow__step"><span class="material-symbols-outlined">calendar_month</span>Google Calendar</div>
+              <span class="material-symbols-outlined pd-flow__arrow">arrow_forward</span>
+              <div class="pd-flow__step"><span class="material-symbols-outlined">mail</span>Correo al equipo</div>
+              <span class="material-symbols-outlined pd-flow__arrow">arrow_forward</span>
+              <div class="pd-flow__step pd-flow__step--end"><span class="material-symbols-outlined">call</span>Contacto telefónico</div>
+            </div>
+
+            <div class="pd-validation-note" style="margin-top:20px;">
+              <span class="material-symbols-outlined">info</span>
+              <p>El contacto telefónico posterior <strong>no es para aprobar la reserva</strong>: la reserva queda realizada al completar el proceso. Ese llamado busca conocer si el paciente asistirá y preparar la atención comercial. La integración con Google Calendar y el envío de correos son funcionalidades propuestas, todavía pendientes de implementación técnica. También se contempla mostrar el valor de la consulta cuando el paciente no compra sus lentes en la óptica. La edad mínima considerada en el diseño es de 11 años, pendiente de confirmación con la óptica.</p>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- 06 · SEÑALES PÚBLICAS DE USUARIOS -->
-  <section class="pd-section" id="senales-publicas">
-    <div class="container pd-section__inner">
-      <p class="pd-kicker"><span class="material-symbols-outlined">rate_review</span>06 · Señales públicas de usuarios</p>
-      <div class="pd-evidence-row"><span class="pd-evidence-tag pd-evidence-tag--desk"><span class="material-symbols-outlined">travel_explore</span>Desk research</span></div>
-      <h2 class="pd-heading" data-animate>Reseñas públicas como punto de partida, no como prueba</h2>
-      <p class="pd-lead" data-animate data-animate-delay="1">Las reseñas públicas se utilizan como desk research y generación de hipótesis. No se presentan como evidencia representativa de todos los usuarios.</p>
-
-      <div class="pd-validation" data-animate data-animate-delay="2">
-        <div class="pd-validation__row">
-          <p class="pd-validation__task"><span class="material-symbols-outlined">sync_alt</span>Señal · Transferencias</p>
-          <div class="pd-validation__grid" style="grid-template-columns:1fr;">
-            <div><span>Reseña pública · agosto 2026</span><p>Describe un problema al intentar transferir a una cuenta nueva, seguido de bloqueo de la app y dificultad para acceder al dinero.</p></div>
+        <div class="pd-decision">
+          <span class="pd-decision__num">03</span>
+          <div>
+            <h3>Convenios y operativos ópticos</h3>
+            <div class="pd-decision__grid pd-decision__grid--2">
+              <div><span>Necesidad detectada</span><p>Erredos quería desarrollar el trabajo con empresas, sin contar con un canal digital definido para esas oportunidades.</p></div>
+              <div><span>Decisión de diseño</span><p>Una sección propia que explica los servicios para empresas y permite dejar una consulta mediante un formulario de contacto comercial.</p></div>
+              <div><span>Cómo funciona</span><p>La empresa interesada describe su necesidad en el formulario; la consulta llega al negocio para ser gestionada directamente.</p></div>
+              <div><span>Valor esperado</span><p>Un canal digital para recibir oportunidades comerciales y consultas de organizaciones interesadas en convenios u operativos.</p></div>
+            </div>
           </div>
         </div>
-        <div class="pd-validation__row">
-          <p class="pd-validation__task"><span class="material-symbols-outlined">account_balance</span>Señal · Crédito</p>
-          <div class="pd-validation__grid" style="grid-template-columns:1fr;">
-            <div><span>Reseña pública · julio 2026</span><p>Reporta recibir comunicaciones de un crédito preaprobado, pero la app mostraba el crédito “en camino” y la persona terminó siendo derivada a Caja Los Andes.</p></div>
+
+        <div class="pd-decision">
+          <span class="pd-decision__num">04</span>
+          <div>
+            <h3>Página de inicio</h3>
+            <div class="pd-decision__grid pd-decision__grid--2">
+              <div><span>Necesidad detectada</span><p>El negocio necesitaba una puerta de entrada que diera una visión general de todas sus áreas, no solo del catálogo.</p></div>
+              <div><span>Decisión de diseño</span><p>Un hero con contenidos destacados y navegación manual o automática, más accesos directos a catálogo, WhatsApp, agenda y convenios.</p></div>
+              <div><span>Cómo funciona</span><p>También se consideraron promociones, ubicación y mapa, para resolver desde el inicio las preguntas más frecuentes.</p></div>
+              <div><span>Valor esperado</span><p>Que cualquier visita, venga de donde venga, entienda en segundos qué puede hacer en el sitio.</p></div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <p class="pd-note" data-animate data-animate-delay="3">Estas señales no prueban por sí solas que exista un problema generalizado. Sí justifican investigar la continuidad de los journeys de transferencia y crédito.</p>
-      <p class="pd-note">Nota: durante el research previo también se identificó un reclamo público sobre la imposibilidad de gestionar un prepago directamente desde Tapp. Este tipo de señal debe verificarse nuevamente antes de usarla como evidencia central del case.</p>
+        <div class="pd-decision">
+          <span class="pd-decision__num">05</span>
+          <div>
+            <h3>Navegación móvil</h3>
+            <div class="pd-decision__grid pd-decision__grid--2">
+              <div><span>Necesidad detectada</span><p>La mayoría del tráfico de una óptica local es móvil, y la estructura final tiene solo cinco secciones.</p></div>
+              <div><span>Decisión de diseño</span><p>Navegación horizontal en escritorio; en móvil, una barra de navegación inferior con los cinco accesos principales siempre visibles.</p></div>
+              <div><span>Cómo funciona</span><p>Inicio, Quiénes somos, Productos, Servicios y Convenios quedan a un toque de distancia en todo momento.</p></div>
+              <div><span>Valor esperado</span><p>Mantener visibles las áreas más importantes del negocio sin depender de un menú oculto.</p></div>
+            </div>
+            <p class="pd-note" style="margin-top:16px;">No se trata de que el menú hamburguesa sea incorrecto u obsoleto: se eligió una alternativa acorde con la estructura de cinco secciones de Erredos.</p>
+          </div>
+        </div>
+
+      </div>
     </div>
   </section>
 
-  <!-- 07 · BENCHMARK COMPETITIVO -->
-  <section class="pd-section pd-section--alt" id="benchmark">
+  <!-- 08 · IDENTIDAD VISUAL Y UI DESIGN -->
+  <section class="pd-section" id="identidad-visual">
     <div class="container pd-section__inner pd-section__inner--wide">
-      <p class="pd-kicker"><span class="material-symbols-outlined">query_stats</span>07 · Benchmark competitivo</p>
-      <h2 class="pd-heading" data-animate>Qué patrones ya resuelve la competencia</h2>
-      <p class="pd-lead" data-animate data-animate-delay="1">Benchmark seleccionado: Santander, Bci y BancoEstado. El objetivo no es declarar un ganador, sino identificar patrones de interacción que ayuden a formular hipótesis.</p>
+      <p class="pd-kicker"><span class="material-symbols-outlined">palette</span>08 · Identidad visual y UI Design</p>
+      <h2 class="pd-heading" data-animate>Construir una identidad digital a partir del local físico</h2>
+      <p class="pd-lead" data-animate data-animate-delay="1">El cliente no contaba con una identidad digital completamente definida. El logotipo original tenía baja resolución, así que lo reconstruí en formato vectorial conservando su identidad, y preparé versiones para distintos usos, incluida una versión blanca para el footer.</p>
+      <p class="pd-lead" data-animate data-animate-delay="2">Para definir la paleta visual visité el local y tomé como referencia los colores presentes en su entorno físico.</p>
 
-      <div class="pd-heuristics" data-animate data-animate-delay="2">
-        <table class="pd-heuristics__table">
-          <thead><tr><th>Criterio</th><th>Tapp</th><th>Santander</th><th>Bci</th><th>BancoEstado</th></tr></thead>
-          <tbody>
-            <tr><td>Destinatarios guardados</td><td>Sí</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
-            <tr><td>Búsqueda de destinatarios</td><td>Sí</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
-            <tr><td>Favoritos</td><td>No observado</td><td>Sí</td><td>No confirmado para este benchmark</td><td>No confirmado</td></tr>
-            <tr><td>Pegar datos / QR para nuevo destinatario</td><td>No observado en pantalla auditada</td><td>Sí</td><td>No confirmado</td><td>No confirmado</td></tr>
-            <tr><td>Pagar crédito desde app</td><td>No observado en Tapp auditada</td><td>Sí</td><td>Sí</td><td>Depende del producto/canal</td></tr>
-            <tr><td>Gestión de crédito</td><td>Oportunidad a investigar</td><td>Integrada en app bancaria</td><td>Integrada en app</td><td>Existe en ecosistema</td></tr>
-          </tbody>
-        </table>
+      <div class="pd-chips" data-animate data-animate-delay="3">
+        <div class="pd-chip"><span class="erredos-swatch" style="background:#05596A;"></span><div><strong>Azul petróleo</strong><span>#05596A</span></div></div>
+        <div class="pd-chip"><span class="erredos-swatch erredos-swatch--light" style="background:#F4CBB6;"></span><div><strong>Coral</strong><span>#F4CBB6</span></div></div>
+        <div class="pd-chip"><span class="erredos-swatch erredos-swatch--light" style="background:#FFFFFF;"></span><div><strong>Blanco</strong><span>#FFFFFF</span></div></div>
+        <div class="pd-chip"><span class="material-symbols-outlined">text_fields</span><div><strong>Typography</strong><span>Poppins</span></div></div>
       </div>
 
-      <p class="pd-benchmark__col-title" style="margin-top:28px;">Aprendizajes</p>
-      <ul class="pd-list" data-animate data-animate-delay="3">
-        <li><span class="material-symbols-outlined">lightbulb</span><span>Santander demuestra patrones de menor esfuerzo para incorporar destinatarios: copiar/pegar datos y QR, además de favoritos.</span></li>
-        <li><span class="material-symbols-outlined">lightbulb</span><span>Bci demuestra continuidad en el journey de crédito al permitir consultar/pagar una cuota desde la app.</span></li>
-        <li><span class="material-symbols-outlined">lightbulb</span><span>BancoEstado funciona como referencia de un modelo bancario masivo y tradicional para transferencias.</span></li>
-        <li><span class="material-symbols-outlined">lightbulb</span><span>El benchmark no define la solución: solo indica qué patrones vale la pena contrastar con usuarios.</span></li>
-      </ul>
+      <!-- Logotipo: versiones reconstruidas en vector -->
+      <h3 class="erredos-subtitle" data-animate>Logotipo y versiones</h3>
+      <div class="erredos-logos" data-animate data-animate-delay="1">
+        <figure class="erredos-logo">
+          <div class="erredos-logo__canvas"><img src="../assets/img/erredos/logo-principal.webp" alt="Logo principal de Óptica Erredos, en formato vertical" loading="lazy" width="900" height="645"></div>
+          <figcaption><strong>Principal</strong><span>Formato vertical, para usos destacados.</span></figcaption>
+        </figure>
+        <figure class="erredos-logo erredos-logo--wide">
+          <div class="erredos-logo__canvas"><img src="../assets/img/erredos/logo-secundario.webp" alt="Logo secundario de Óptica Erredos, en formato horizontal" loading="lazy" width="1600" height="324"></div>
+          <figcaption><strong>Secundario</strong><span>Formato horizontal, para espacios anchos como el hero.</span></figcaption>
+        </figure>
+        <figure class="erredos-logo">
+          <div class="erredos-logo__canvas erredos-logo__canvas--dark"><img src="../assets/img/erredos/logo-blanco.webp" alt="Versión blanca del logo de Óptica Erredos sobre fondo azul petróleo" loading="lazy" width="900" height="644"></div>
+          <figcaption><strong>Versión blanca</strong><span>Sobre fondos oscuros, como el footer.</span></figcaption>
+        </figure>
+      </div>
+
+      <!-- Pantallas de la maqueta final -->
+      <h3 class="erredos-subtitle" data-animate>Pantalla de escritorio · Inicio</h3>
+      <figure class="erredos-screen-desktop" data-animate data-animate-delay="1">
+        <div class="pd-figma-embed__frame-bar">
+          <span class="pd-figma-embed__dot"></span><span class="pd-figma-embed__dot"></span><span class="pd-figma-embed__dot"></span>
+          <span class="erredos-maqueta__url">Óptica Erredos · Inicio</span>
+        </div>
+        <img src="../assets/img/erredos/pantalla-escritorio-inicio.webp" alt="Página de inicio de Óptica Erredos en escritorio: hero con el logo, franja de entrega en el día, promoción destacada y tarjeta de atención visual con acceso a agendar" loading="lazy" width="2880" height="2480">
+      </figure>
+
+      <h3 class="erredos-subtitle" data-animate>Pantallas móviles</h3>
+      <div class="erredos-phones" data-animate data-animate-delay="1">
+        <figure class="erredos-phone">
+          <div class="erredos-phone__device"><img src="../assets/img/erredos/pantalla-movil-inicio.webp" alt="Inicio de Óptica Erredos en móvil, con navegación inferior" loading="lazy" width="780" height="1688"></div>
+          <figcaption>Inicio</figcaption>
+        </figure>
+        <figure class="erredos-phone">
+          <div class="erredos-phone__device"><img src="../assets/img/erredos/pantalla-movil-servicios.webp" alt="Página de servicios de Óptica Erredos en móvil, con acceso a agendar atención visual" loading="lazy" width="780" height="1688"></div>
+          <figcaption>Servicios</figcaption>
+        </figure>
+        <figure class="erredos-phone">
+          <div class="erredos-phone__device"><img src="../assets/img/erredos/pantalla-movil-nosotros.webp" alt="Página Quiénes somos de Óptica Erredos en móvil" loading="lazy" width="780" height="1688"></div>
+          <figcaption>Quiénes somos</figcaption>
+        </figure>
+      </div>
+      <p class="pd-note" style="margin-top:20px;">La interfaz se diseñó con enfoque mobile-first y adaptación responsive. Capturas de la maqueta final.</p>
     </div>
   </section>
 
-  <!-- 08 · PLAN DE RESEARCH -->
-  <section class="pd-section" id="plan-research">
+  <!-- 09 · EVALUACIÓN HEURÍSTICA -->
+  <section class="pd-section pd-section--alt" id="evaluacion-heuristica">
     <div class="container pd-section__inner">
-      <p class="pd-kicker"><span class="material-symbols-outlined">route</span>08 · Plan de research</p>
-      <h2 class="pd-heading" data-animate>Cómo vamos a contrastar las hipótesis</h2>
-      <div class="pd-stats" data-animate data-animate-delay="1">
-        <div class="pd-stat"><strong>5</strong><span>Entrevistas — entender comportamientos, fricciones, contexto y causas</span></div>
-        <div class="pd-stat"><strong>10–12</strong><span>Encuesta exploratoria — cuantificar tendencias y frecuencia dentro de la muestra</span></div>
-        <div class="pd-stat"><strong>5</strong><span>Usability testing — validar la solución una vez diseñada</span></div>
+      <p class="pd-kicker"><span class="material-symbols-outlined">fact_check</span>09 · Evaluación heurística</p>
+      <div class="pd-evidence-row"><span class="pd-evidence-tag pd-evidence-tag--desk"><span class="material-symbols-outlined">rule</span>Evaluación propia · 10 heurísticas de Nielsen</span></div>
+      <h2 class="pd-heading" data-animate>Revisar antes de avanzar, no después</h2>
+      <p class="pd-lead" data-animate data-animate-delay="1">Revisé la primera versión de la propuesta utilizando las 10 heurísticas de usabilidad de Jakob Nielsen, con el objetivo de identificar fricciones en la navegación, claridad de las acciones y consistencia de la experiencia.</p>
+
+      <div class="erredos-findings" data-animate data-animate-delay="2">
+
+        <!-- Hallazgo 01 — destacado: es el que toca el flujo central de agenda -->
+        <article class="erredos-finding erredos-finding--featured">
+          <div class="erredos-finding__body">
+            <div class="erredos-finding__head">
+              <span class="erredos-finding__num">01</span>
+              <h3>Claridad del proceso de reserva</h3>
+            </div>
+            <div class="erredos-finding__heuristics">
+              <span class="erredos-heuristic"><span class="material-symbols-outlined">rule</span>Visibilidad del estado del sistema</span>
+            </div>
+            <div class="erredos-finding__block">
+              <span class="erredos-finding__label">Situación identificada</span>
+              <p>Era necesario comunicar con mayor claridad qué sucede después de que una persona selecciona día y horario y completa sus datos. En este proyecto la reserva queda registrada al completar el proceso: el contacto telefónico posterior del equipo no busca aprobarla, sino conocer si la persona asistirá y preparar la atención.</p>
+            </div>
+            <div class="erredos-finding__block erredos-finding__opportunity">
+              <span class="erredos-finding__label"><span class="material-symbols-outlined">arrow_forward</span>Oportunidad de mejora</span>
+              <p>Comunicar claramente que la reserva fue registrada y explicar qué ocurrirá después, evitando que el usuario interprete que su hora está pendiente de aprobación.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="erredos-finding">
+          <div class="erredos-finding__head">
+            <span class="erredos-finding__num">02</span>
+            <h3>Jerarquía de los llamados a la acción</h3>
+          </div>
+          <div class="erredos-finding__heuristics">
+            <span class="erredos-heuristic"><span class="material-symbols-outlined">rule</span>Diseño estético y minimalista</span>
+          </div>
+          <div class="erredos-finding__block">
+            <span class="erredos-finding__label">Situación identificada</span>
+            <p>La experiencia contempla acciones principales con objetivos distintos, especialmente agendar una atención visual y contactar por WhatsApp. Era necesario revisar su jerarquía visual para que no compitieran entre sí.</p>
+          </div>
+          <div class="erredos-finding__block erredos-finding__opportunity">
+            <span class="erredos-finding__label"><span class="material-symbols-outlined">arrow_forward</span>Oportunidad de mejora</span>
+            <p>Diferenciar visualmente las acciones y priorizarlas según el contexto de navegación, para que las personas identifiquen qué acción corresponde realizar.</p>
+          </div>
+        </article>
+
+        <article class="erredos-finding">
+          <div class="erredos-finding__head">
+            <span class="erredos-finding__num">03</span>
+            <h3>Contraste y legibilidad</h3>
+          </div>
+          <div class="erredos-finding__heuristics">
+            <span class="erredos-heuristic"><span class="material-symbols-outlined">rule</span>Diseño estético y minimalista</span>
+          </div>
+          <div class="erredos-finding__block">
+            <span class="erredos-finding__label">Situación identificada</span>
+            <p>Durante la revisión se identificaron elementos que requerían una comprobación de contraste y legibilidad.</p>
+          </div>
+          <div class="erredos-finding__block erredos-finding__opportunity">
+            <span class="erredos-finding__label"><span class="material-symbols-outlined">arrow_forward</span>Oportunidad de mejora</span>
+            <p>Revisar la relación entre colores de texto, fondos y componentes interactivos para favorecer una lectura cómoda y una correcta diferenciación visual.</p>
+          </div>
+        </article>
+
+        <article class="erredos-finding">
+          <div class="erredos-finding__head">
+            <span class="erredos-finding__num">04</span>
+            <h3>Interacción y adaptación en móviles</h3>
+          </div>
+          <div class="erredos-finding__heuristics">
+            <span class="erredos-heuristic"><span class="material-symbols-outlined">rule</span>Flexibilidad y eficiencia de uso</span>
+          </div>
+          <div class="erredos-finding__block">
+            <span class="erredos-finding__label">Situación identificada</span>
+            <p>Se identificó la necesidad de revisar las dimensiones de algunos elementos interactivos y el comportamiento de la interfaz al aumentar o disminuir el tamaño del texto — especialmente relevante en una propuesta mobile-first.</p>
+          </div>
+          <div class="erredos-finding__block erredos-finding__opportunity">
+            <span class="erredos-finding__label"><span class="material-symbols-outlined">arrow_forward</span>Oportunidad de mejora</span>
+            <p>Revisar las áreas táctiles, los espacios entre controles y la adaptación del contenido para mantener una navegación cómoda y legible en distintos tamaños de pantalla.</p>
+          </div>
+        </article>
+
+        <article class="erredos-finding">
+          <div class="erredos-finding__head">
+            <span class="erredos-finding__num">05</span>
+            <h3>Información provisional y contenidos pendientes</h3>
+          </div>
+          <div class="erredos-finding__heuristics">
+            <span class="erredos-heuristic"><span class="material-symbols-outlined">rule</span>Prevención de errores</span>
+            <span class="erredos-heuristic"><span class="material-symbols-outlined">rule</span>Ayuda y documentación</span>
+          </div>
+          <div class="erredos-finding__block">
+            <span class="erredos-finding__label">Situación identificada</span>
+            <p>La primera versión contenía información que todavía necesitaba confirmación del cliente, como algunas preguntas frecuentes con respuestas pendientes y productos de demostración en el catálogo.</p>
+          </div>
+          <div class="erredos-finding__block erredos-finding__opportunity">
+            <span class="erredos-finding__label"><span class="material-symbols-outlined">arrow_forward</span>Oportunidad de mejora</span>
+            <p>Identificar y validar los contenidos provisionales antes de publicar, evitando que las personas reciban información incompleta o interpreten datos demostrativos como información comercial definitiva.</p>
+          </div>
+        </article>
       </div>
-      <p class="pd-note" data-animate data-animate-delay="2">La encuesta es exploratoria y no representativa. Con muestras pequeñas, los resultados deben expresarse como “X de 12 participantes” y no como afirmaciones sobre la totalidad de usuarios bancarios.</p>
+
+      <p class="pd-lead" style="margin-top:32px;" data-animate data-animate-delay="3">Esta revisión permitió identificar oportunidades de mejora antes de avanzar a la siguiente iteración del diseño, especialmente en la claridad del proceso de agenda, la jerarquía de las acciones y la calidad de los contenidos.</p>
+      <p class="pd-note">Evaluación realizada por mí sobre la primera versión de la propuesta, sin participación de usuarios. No utiliza puntajes, porcentajes ni niveles de severidad, y las oportunidades de mejora corresponden a propuestas — no a correcciones ya implementadas.</p>
     </div>
   </section>
 
-  <!-- 09 · ENTREVISTA SEMIESTRUCTURADA -->
-  <section class="pd-section pd-section--alt" id="entrevista">
-    <div class="container pd-section__inner pd-section__inner--wide">
-      <p class="pd-kicker"><span class="material-symbols-outlined">record_voice_over</span>09 · Entrevista semiestructurada</p>
-      <h2 class="pd-heading" data-animate>10 preguntas para entender comportamiento, no para validar soluciones</h2>
-      <p class="pd-lead" data-animate data-animate-delay="1">Duración objetivo: 15–20 minutos. Se evita mencionar QR, favoritos, “Mis créditos” u otras soluciones antes de explorar el comportamiento.</p>
-
-      <ul class="pd-list" data-animate data-animate-delay="2">
-        <li><span class="material-symbols-outlined">help</span><span><strong>1.</strong> ¿Qué aplicaciones bancarias o financieras utilizas habitualmente y para qué las usas principalmente?</span></li>
-        <li><span class="material-symbols-outlined">help</span><span><strong>2.</strong> Cuéntame sobre la última transferencia que hiciste a una persona nueva. ¿Cómo recibiste sus datos y qué hiciste para agregarla?</span></li>
-        <li><span class="material-symbols-outlined">help</span><span><strong>3.</strong> ¿Hay algo que normalmente te resulte incómodo, lento o confuso cuando agregas un destinatario nuevo?</span></li>
-        <li><span class="material-symbols-outlined">help</span><span><strong>4.</strong> ¿Alguna vez te has equivocado o has tenido dudas ingresando datos de una cuenta? Cuéntame qué pasó.</span></li>
-        <li><span class="material-symbols-outlined">help</span><span><strong>5.</strong> Cuando transfieres a alguien a quien ya le has enviado dinero antes, ¿cómo lo encuentras normalmente?</span></li>
-        <li><span class="material-symbols-outlined">help</span><span><strong>6.</strong> ¿Hay personas o cuentas a las que transfieres recurrentemente? ¿Con qué frecuencia y por qué?</span></li>
-        <li><span class="material-symbols-outlined">help</span><span><strong>7.</strong> ¿Tienes o has tenido algún crédito que pagues en cuotas? ¿Cómo revisas actualmente cuánto has pagado y cuánto te falta?</span></li>
-        <li><span class="material-symbols-outlined">help</span><span><strong>8.</strong> Cuando quieres saber el valor de tu próxima cuota, cuántas cuotas quedan o tu saldo pendiente, ¿dónde buscas esa información?</span></li>
-        <li><span class="material-symbols-outlined">help</span><span><strong>9.</strong> ¿Alguna vez tuviste que pagar una cuota manualmente porque no se realizó un descuento automático o por planilla? ¿Cómo resolviste la situación? Si nunca ocurrió: si sucediera, ¿sabrías dónde revisar qué hacer?</span></li>
-        <li><span class="material-symbols-outlined">help</span><span><strong>10.</strong> Pensando en transferencias y en el seguimiento de tus compromisos financieros, ¿qué situación te genera actualmente más esfuerzo, preocupación o pérdida de tiempo? ¿Por qué?</span></li>
-      </ul>
-
-      <p class="pd-benchmark__col-title" style="margin-top:28px;">Repreguntas útiles</p>
-      <p class="pd-lead" style="font-size:15px;">¿Por qué? · ¿Cómo lo haces actualmente? · ¿Me puedes dar un ejemplo? · ¿Qué hiciste después? · ¿Con qué frecuencia ocurre?</p>
-    </div>
-  </section>
-
-  <!-- 10 · ENCUESTA EXPLORATORIA -->
-  <section class="pd-section" id="encuesta">
-    <div class="container pd-section__inner pd-section__inner--wide">
-      <p class="pd-kicker"><span class="material-symbols-outlined">poll</span>10 · Encuesta exploratoria</p>
-      <h2 class="pd-heading" data-animate>5 preguntas para cuantificar tendencias, no para representar a todos los usuarios</h2>
-      <p class="pd-lead" data-animate data-animate-delay="1">Pensada para 10–12 respuestas: apoya a las entrevistas, no sustituye una muestra estadísticamente representativa.</p>
-
-      <div class="pd-benchmark__grid" data-animate data-animate-delay="2">
-        <div class="pd-benchmark__card">
-          <p class="pd-benchmark__name">Pregunta 1</p>
-          <p class="pd-lead" style="font-size:14.5px;">¿Cómo recibes normalmente los datos cuando necesitas transferir a una persona nueva?</p>
-          <ul class="pd-benchmark__list" style="margin-top:14px;">
-            <li>WhatsApp u otra mensajería</li><li>Los copio desde otra aplicación</li><li>La persona me los dicta</li><li>Código QR</li><li>Ya tengo sus datos guardados</li><li>Otra forma</li>
-          </ul>
+  <!-- 10 · FEEDBACK E ITERACIÓN -->
+  <section class="pd-section" id="feedback-iteracion">
+    <div class="container pd-section__inner">
+      <p class="pd-kicker"><span class="material-symbols-outlined">forum</span>10 · Feedback e iteración</p>
+      <h2 class="pd-heading" data-animate>Una primera versión, no la versión final</h2>
+      <p class="pd-lead" data-animate data-animate-delay="1">La primera versión de la propuesta fue entregada al cliente. Se preparó una instancia de recopilación de feedback para conocer la percepción de personas que pudieran revisar la experiencia.</p>
+      <!-- Maqueta funcional (sitio Astro compilado, copiado en /maqueta-erredos/) -->
+      <div class="erredos-maqueta" data-animate data-animate-delay="2">
+        <div class="erredos-maqueta__head">
+          <div>
+            <p class="erredos-maqueta__title">Maqueta funcional en código</p>
+            <p class="erredos-maqueta__sub">Primera versión, sin cambios. Diseñada en Figma y construida con Claude (Astro, HTML y CSS), navegable en las 39 páginas.</p>
+          </div>
+          <div class="erredos-maqueta__tools">
+            <div class="erredos-maqueta__toggle" role="group" aria-label="Tamaño de vista previa">
+              <button type="button" class="is-active" data-maqueta-size="desktop" aria-pressed="true"><span class="material-symbols-outlined">desktop_windows</span>Escritorio</button>
+              <button type="button" data-maqueta-size="mobile" aria-pressed="false"><span class="material-symbols-outlined">smartphone</span>Móvil</button>
+            </div>
+            <a class="btn btn--ghost btn--sm" href="../maqueta-erredos/index.html" target="_blank" rel="noopener"><span class="material-symbols-outlined">open_in_new</span>Abrir en pantalla completa</a>
+          </div>
         </div>
-        <div class="pd-benchmark__card">
-          <p class="pd-benchmark__name">Pregunta 2</p>
-          <p class="pd-lead" style="font-size:14.5px;">¿Qué tan fácil te resulta agregar un destinatario nuevo en tu aplicación bancaria?</p>
-          <ul class="pd-benchmark__list" style="margin-top:14px;">
-            <li>1 — Muy difícil</li><li>2 — Difícil</li><li>3 — Ni fácil ni difícil</li><li>4 — Fácil</li><li>5 — Muy fácil</li>
-          </ul>
+        <div class="pd-figma-embed__frame erredos-maqueta__frame" data-maqueta-frame>
+          <div class="pd-figma-embed__frame-bar">
+            <span class="pd-figma-embed__dot"></span><span class="pd-figma-embed__dot"></span><span class="pd-figma-embed__dot"></span>
+            <span class="erredos-maqueta__url">Óptica Erredos · versión 1</span>
+          </div>
+          <iframe src="../maqueta-erredos/index.html" title="Maqueta funcional del sitio de Óptica Erredos" loading="lazy"></iframe>
         </div>
-        <div class="pd-benchmark__card">
-          <p class="pd-benchmark__name">Pregunta 3</p>
-          <p class="pd-lead" style="font-size:14.5px;">¿Con qué frecuencia transfieres dinero a las mismas personas o cuentas?</p>
-          <ul class="pd-benchmark__list" style="margin-top:14px;">
-            <li>Varias veces por semana</li><li>Una vez por semana</li><li>Varias veces al mes</li><li>Una vez al mes</li><li>Menos de una vez al mes</li><li>Casi nunca</li>
-          </ul>
-        </div>
-        <div class="pd-benchmark__card">
-          <p class="pd-benchmark__name">Pregunta 4</p>
-          <p class="pd-lead" style="font-size:14.5px;">Si tienes o has tenido un crédito, ¿qué información consultas o te gustaría poder consultar fácilmente desde tu aplicación financiera?</p>
-          <ul class="pd-benchmark__list" style="margin-top:14px;">
-            <li>Valor de la próxima cuota</li><li>Fecha del próximo pago</li><li>Cuotas pagadas</li><li>Cuotas restantes</li><li>Saldo total pendiente</li><li>Historial de pagos</li><li>Estado del crédito</li><li>Pagar una cuota manualmente</li><li>Prepagar el crédito</li><li>No tengo/he tenido créditos</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="pd-benchmark__card" style="margin-top:20px; max-width:620px; margin-inline:auto;" data-animate data-animate-delay="3">
-        <p class="pd-benchmark__name">Pregunta 5</p>
-        <p class="pd-lead" style="font-size:14.5px; text-align:center;">¿Cuál de estas situaciones te sería MÁS importante simplificar desde una aplicación financiera?</p>
-        <ul class="pd-benchmark__list" style="margin-top:14px;">
-          <li>Agregar un nuevo destinatario</li><li>Encontrar rápidamente un destinatario frecuente</li><li>Evitar ingresar manualmente datos bancarios</li><li>Revisar el estado de un crédito y sus cuotas</li><li>Poder pagar una cuota cuando sea necesario</li><li>Ninguna de las anteriores</li>
+        <ul class="erredos-maqueta__notes">
+          <li><span class="material-symbols-outlined">info</span><span>Es un prototipo: los formularios y la agenda no envían ni guardan nada.</span></li>
+          <li><span class="material-symbols-outlined">info</span><span>Catálogo, precios y fotografías son provisionales (imágenes de stock).</span></li>
+          <li><span class="material-symbols-outlined">info</span><span>Número de WhatsApp, dominio definitivo y revisión de accesibilidad con lectores de pantalla y dispositivos reales quedan pendientes.</span></li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <!-- 11 · CÓMO ANALIZAREMOS LOS RESULTADOS -->
-  <section class="pd-section pd-section--alt" id="analisis-resultados">
-    <div class="container pd-section__inner">
-      <p class="pd-kicker"><span class="material-symbols-outlined">insights</span>11 · Cómo analizaremos los resultados</p>
-      <h2 class="pd-heading" data-animate>De los datos a una decisión de diseño</h2>
-      <ul class="pd-list" data-animate data-animate-delay="1">
-        <li><span class="material-symbols-outlined">checklist</span><span><strong>1.</strong> Separar evidencia de hipótesis: qué observamos realmente versus qué creemos que podría mejorar.</span></li>
-        <li><span class="material-symbols-outlined">checklist</span><span><strong>2.</strong> Agrupar patrones por journey: transferencias y créditos.</span></li>
-        <li><span class="material-symbols-outlined">checklist</span><span><strong>3.</strong> Registrar frecuencia, impacto, contexto y consecuencias de cada problema.</span></li>
-        <li><span class="material-symbols-outlined">checklist</span><span><strong>4.</strong> Cruzar entrevistas con encuesta: usar la encuesta como apoyo, no como prueba estadística.</span></li>
-        <li><span class="material-symbols-outlined">checklist</span><span><strong>5.</strong> Identificar contradicciones: si usuarios dicen que una solución es útil pero no la necesitan con frecuencia, no priorizarla automáticamente.</span></li>
-        <li><span class="material-symbols-outlined">checklist</span><span><strong>6.</strong> Priorizar oportunidades por impacto × frecuencia × evidencia × viabilidad.</span></li>
-        <li><span class="material-symbols-outlined">checklist</span><span><strong>7.</strong> Definir un único problem statement por oportunidad antes de diseñar.</span></li>
-      </ul>
-      <blockquote class="pd-quote" data-animate data-animate-delay="2">Una funcionalidad solo pasa a diseño si existe evidencia suficiente de que resuelve un problema relevante y puede abordarse principalmente desde UX/Product Design.<span>Regla de decisión</span></blockquote>
-    </div>
-  </section>
-
-  <!-- 12 · MÉTRICAS PARA EL USABILITY TESTING -->
-  <section class="pd-section" id="metricas-testing">
-    <div class="container pd-section__inner pd-section__inner--wide">
-      <p class="pd-kicker"><span class="material-symbols-outlined">speed</span>12 · Métricas para el usability testing</p>
-      <h2 class="pd-heading" data-animate>Qué vamos a medir cuando exista un prototipo</h2>
-      <div class="pd-heuristics" data-animate data-animate-delay="1">
-        <table class="pd-heuristics__table">
-          <thead><tr><th>Journey</th><th>Tarea</th><th>Métricas</th></tr></thead>
-          <tbody>
-            <tr><td>Transferencias</td><td>Agregar un nuevo destinatario y comenzar una transferencia</td><td>Éxito de tarea · tiempo · errores · interacciones · dificultad percibida</td></tr>
-            <tr><td>Transferencias</td><td>Encontrar un destinatario recurrente</td><td>Tiempo · éxito · esfuerzo percibido</td></tr>
-            <tr><td>Créditos</td><td>Encontrar estado y cuotas de un crédito</td><td>Éxito · tiempo · comprensión</td></tr>
-            <tr><td>Créditos</td><td>Resolver una situación de pago</td><td>Éxito · comprensión · confianza · errores</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 13 · ARQUITECTURA DE PROTOTIPO ESPERADA -->
-  <section class="pd-section pd-section--alt" id="arquitectura-prototipo">
-    <div class="container pd-section__inner pd-section__inner--wide">
-      <p class="pd-kicker"><span class="material-symbols-outlined">account_tree</span>13 · Arquitectura de prototipo esperada</p>
-      <div class="pd-evidence-row"><span class="pd-evidence-tag pd-evidence-tag--hipotesis"><span class="material-symbols-outlined">science</span>No es definitiva</span></div>
-      <h2 class="pd-heading" data-animate>El flujo que esperamos prototipar</h2>
-      <p class="pd-lead" data-animate data-animate-delay="1">Depende de lo que el research valide. El prototipo puede iniciar directamente desde Home; el login es opcional porque no aporta evidencia a las hipótesis. Las áreas no relacionadas con la investigación no necesitan reconstruirse ni ser clickeables.</p>
-
-      <p class="pd-benchmark__col-title" style="margin-top:28px;">Transferir</p>
-      <div class="pd-flow" data-animate data-animate-delay="2">
-        <div class="pd-flow__step pd-flow__step--start"><span class="material-symbols-outlined">home</span>Home</div>
-        <span class="material-symbols-outlined pd-flow__arrow">arrow_forward</span>
-        <div class="pd-flow__step"><span class="material-symbols-outlined">sync_alt</span>Transferir</div>
-        <span class="material-symbols-outlined pd-flow__arrow">arrow_forward</span>
-        <div class="pd-flow__step"><span class="material-symbols-outlined">group</span>Destinatarios</div>
-        <span class="material-symbols-outlined pd-flow__arrow">arrow_forward</span>
-        <div class="pd-flow__step"><span class="material-symbols-outlined">person_add</span>Agregar</div>
-        <span class="material-symbols-outlined pd-flow__arrow">arrow_forward</span>
-        <div class="pd-flow__step"><span class="material-symbols-outlined">verified</span>Método validado</div>
-        <span class="material-symbols-outlined pd-flow__arrow">arrow_forward</span>
-        <div class="pd-flow__step"><span class="material-symbols-outlined">fact_check</span>Revisión</div>
-        <span class="material-symbols-outlined pd-flow__arrow">arrow_forward</span>
-        <div class="pd-flow__step pd-flow__step--end"><span class="material-symbols-outlined">task_alt</span>Transferencia</div>
-      </div>
-
-      <p class="pd-benchmark__col-title" style="margin-top:32px;">Créditos</p>
-      <div class="pd-flow" data-animate data-animate-delay="3">
-        <div class="pd-flow__step pd-flow__step--start"><span class="material-symbols-outlined">home</span>Home</div>
-        <span class="material-symbols-outlined pd-flow__arrow">arrow_forward</span>
-        <div class="pd-flow__step"><span class="material-symbols-outlined">account_balance</span>Mis créditos</div>
-        <span class="material-symbols-outlined pd-flow__arrow">arrow_forward</span>
-        <div class="pd-flow__step"><span class="material-symbols-outlined">summarize</span>Resumen</div>
-        <span class="material-symbols-outlined pd-flow__arrow">arrow_forward</span>
-        <div class="pd-flow__step"><span class="material-symbols-outlined">description</span>Detalle</div>
-        <span class="material-symbols-outlined pd-flow__arrow">arrow_forward</span>
-        <div class="pd-flow__step"><span class="material-symbols-outlined">payments</span>Cuotas</div>
-        <span class="material-symbols-outlined pd-flow__arrow">arrow_forward</span>
-        <div class="pd-flow__step pd-flow__step--end"><span class="material-symbols-outlined">task_alt</span>Acción validada</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 14 · ROADMAP DE TRABAJO -->
-  <section class="pd-section" id="roadmap">
-    <div class="container pd-section__inner">
-      <p class="pd-kicker"><span class="material-symbols-outlined">timeline</span>14 · Roadmap de trabajo</p>
-      <h2 class="pd-heading" data-animate>Dónde está el proyecto hoy</h2>
-      <p class="pd-lead" data-animate data-animate-delay="1">Este case se irá completando a medida que cada etapa produzca evidencia real — nada se marca como terminado antes de tiempo.</p>
-
-      <div class="pd-roadmap" data-animate data-animate-delay="2">
-        <p class="pd-roadmap__phase">Definición (completado)</p>
-        <div class="pd-roadmap__item pd-roadmap__item--done"><span class="material-symbols-outlined">check_circle</span><span class="pd-roadmap__label">Auditoría de Tapp</span><span class="pd-roadmap__status">Completado</span></div>
-        <div class="pd-roadmap__item pd-roadmap__item--done"><span class="material-symbols-outlined">check_circle</span><span class="pd-roadmap__label">Alcance de diseño</span><span class="pd-roadmap__status">Completado</span></div>
-        <div class="pd-roadmap__item pd-roadmap__item--done"><span class="material-symbols-outlined">check_circle</span><span class="pd-roadmap__label">Oportunidades e hipótesis iniciales</span><span class="pd-roadmap__status">Completado</span></div>
-        <div class="pd-roadmap__item pd-roadmap__item--done"><span class="material-symbols-outlined">check_circle</span><span class="pd-roadmap__label">Benchmark competitivo</span><span class="pd-roadmap__status">Completado</span></div>
-        <div class="pd-roadmap__item pd-roadmap__item--done"><span class="material-symbols-outlined">check_circle</span><span class="pd-roadmap__label">Plan de research</span><span class="pd-roadmap__status">Completado</span></div>
-
-        <p class="pd-roadmap__phase">Research con usuarios</p>
-        <div class="pd-roadmap__item pd-roadmap__item--future"><span class="material-symbols-outlined">record_voice_over</span><span class="pd-roadmap__label">5 entrevistas</span><span class="pd-roadmap__status">Próximo paso</span></div>
-        <div class="pd-roadmap__item pd-roadmap__item--future"><span class="material-symbols-outlined">poll</span><span class="pd-roadmap__label">Encuesta exploratoria (10–12)</span><span class="pd-roadmap__status">Próximo paso</span></div>
-
-        <p class="pd-roadmap__phase">Síntesis y priorización</p>
-        <div class="pd-roadmap__item pd-roadmap__item--future"><span class="material-symbols-outlined">grid_view</span><span class="pd-roadmap__label">Síntesis — patrones, citas, contradicciones</span><span class="pd-roadmap__status">Más adelante</span></div>
-        <div class="pd-roadmap__item pd-roadmap__item--future"><span class="material-symbols-outlined">low_priority</span><span class="pd-roadmap__label">Priorización de problemas</span><span class="pd-roadmap__status">Más adelante</span></div>
-        <div class="pd-roadmap__item pd-roadmap__item--future"><span class="material-symbols-outlined">tips_and_updates</span><span class="pd-roadmap__label">Problem statements + HMW</span><span class="pd-roadmap__status">Más adelante</span></div>
-
-        <p class="pd-roadmap__phase">Diseño y validación</p>
-        <div class="pd-roadmap__item pd-roadmap__item--future"><span class="material-symbols-outlined">account_tree</span><span class="pd-roadmap__label">User flows definitivos</span><span class="pd-roadmap__status">Más adelante</span></div>
-        <div class="pd-roadmap__item pd-roadmap__item--future"><span class="material-symbols-outlined">grid_on</span><span class="pd-roadmap__label">Wireframes low-fi</span><span class="pd-roadmap__status">Más adelante</span></div>
-        <div class="pd-roadmap__item pd-roadmap__item--future"><span class="material-symbols-outlined">palette</span><span class="pd-roadmap__label">UI — integración con lenguaje visual Tapp</span><span class="pd-roadmap__status">Más adelante</span></div>
-        <div class="pd-roadmap__item pd-roadmap__item--future"><span class="material-symbols-outlined">smartphone</span><span class="pd-roadmap__label">Prototipo de journeys</span><span class="pd-roadmap__status">Más adelante</span></div>
-        <div class="pd-roadmap__item pd-roadmap__item--future"><span class="material-symbols-outlined">fact_check</span><span class="pd-roadmap__label">Testing — 5 usuarios + métricas</span><span class="pd-roadmap__status">Más adelante</span></div>
-        <div class="pd-roadmap__item pd-roadmap__item--future"><span class="material-symbols-outlined">sync</span><span class="pd-roadmap__label">Iteración basada en evidencia</span><span class="pd-roadmap__status">Más adelante</span></div>
-      </div>
-
-      <div class="project-stage-badge" style="margin-top:28px;" data-animate data-animate-delay="3">
-        <span class="material-symbols-outlined">hourglass_top</span>
-        Research con usuarios · próximo paso
-      </div>
-    </div>
-  </section>
-
-  <!-- 15 · GUARDRAILS DEL CASE -->
-  <section class="pd-section pd-section--alt" id="guardrails">
-    <div class="container pd-section__inner">
-      <p class="pd-kicker"><span class="material-symbols-outlined">shield</span>15 · Guardrails del case</p>
-      <h2 class="pd-heading" data-animate>Cómo evitamos sesgos y afirmaciones sin evidencia</h2>
-      <ul class="pd-list" data-animate data-animate-delay="1">
-        <li><span class="material-symbols-outlined">block</span><span>No decir que Tapp no tiene ninguna gestión de créditos: Caja Los Andes sí declara estado y cuotas en su propia app.</span></li>
-        <li><span class="material-symbols-outlined">block</span><span>No afirmar que todos los usuarios tienen problemas de transferencia o crédito por unas pocas reseñas.</span></li>
-        <li><span class="material-symbols-outlined">block</span><span>No presentar QR, favoritos, pegar datos o “Mis créditos” como soluciones decididas antes del research.</span></li>
-        <li><span class="material-symbols-outlined">block</span><span>No reconstruir funcionalidades de Tapp que no participan del journey.</span></li>
-        <li><span class="material-symbols-outlined">block</span><span>No llamar “resultado” a una métrica que todavía no existe: antes del testing, se habla de impacto esperado.</span></li>
-        <li><span class="material-symbols-outlined">block</span><span>Distinguir siempre auditoría, benchmark, evidencia pública, research propio e hipótesis.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 16 · NARRATIVA FINAL -->
-  <section class="pd-section" id="narrativa-final">
-    <div class="container pd-section__inner">
-      <p class="pd-kicker"><span class="material-symbols-outlined">menu_book</span>16 · Narrativa final del case</p>
-      <blockquote class="pd-quote" data-animate>No rediseñé Tapp. Identifiqué dónde intervenir.<span>Frase conductora</span></blockquote>
-      <ul class="pd-list" data-animate data-animate-delay="1">
-        <li><span class="material-symbols-outlined">chevron_right</span><span><strong>Contexto —</strong> Tapp es un producto financiero con múltiples servicios y una propuesta de control del dinero.</span></li>
-        <li><span class="material-symbols-outlined">chevron_right</span><span><strong>Auditoría —</strong> detectamos dos momentos con potencial de fricción: gestionar destinatarios y continuar la gestión de un crédito.</span></li>
-        <li><span class="material-symbols-outlined">chevron_right</span><span><strong>Desk research —</strong> encontramos señales públicas de usuarios y un benchmark que mostró patrones competitivos relevantes.</span></li>
-        <li><span class="material-symbols-outlined">chevron_right</span><span><strong>Research —</strong> contrastamos las hipótesis con entrevistas y encuesta exploratoria.</span></li>
-        <li><span class="material-symbols-outlined">chevron_right</span><span><strong>Priorización —</strong> seleccionamos oportunidades con mayor impacto, frecuencia, evidencia y viabilidad.</span></li>
-        <li><span class="material-symbols-outlined">chevron_right</span><span><strong>Diseño —</strong> intervenimos únicamente los journeys seleccionados, respetando el producto existente.</span></li>
-        <li><span class="material-symbols-outlined">chevron_right</span><span><strong>Testing —</strong> medimos si la propuesta reduce esfuerzo y mejora comprensión.</span></li>
-        <li><span class="material-symbols-outlined">chevron_right</span><span><strong>Iteración —</strong> mostramos qué cambió a partir de la evidencia.</span></li>
-        <li><span class="material-symbols-outlined">chevron_right</span><span><strong>Resultado —</strong> presentamos una propuesta de producto, no un simple rediseño visual.</span></li>
-      </ul>
-      <p class="pd-note">Este es el arco narrativo planeado para el case terminado. Hoy, solo los primeros pasos (contexto, auditoría y desk research) están completos — el resto se irá documentando a medida que ocurra.</p>
-    </div>
-  </section>
-
-  <!-- 17 · RESULTADO -->
-  <section class="pd-section pd-section--alt" id="resultado">
-    <div class="container pd-section__inner">
-      <p class="pd-kicker"><span class="material-symbols-outlined">flag</span>17 · Resultado</p>
-      <h2 class="pd-heading" data-animate>Todavía no hay resultado — mostrar el proceso completo es parte del objetivo</h2>
-      <div class="pd-placeholder" data-animate data-animate-delay="1">
+      <div class="pd-placeholder" data-animate data-animate-delay="3">
         <span class="material-symbols-outlined">hourglass_empty</span>
-        <p>PENDIENTE DE RESEARCH / DISEÑO / TESTING. Este proyecto está en la etapa de definición de alcance e hipótesis (ver roadmap, sección 14). El resultado final, las métricas de testing y las decisiones de UI se documentarán aquí una vez completados el research con usuarios, el diseño de las soluciones priorizadas y las pruebas de usabilidad.</p>
-      </div>
-
-      <p class="pd-benchmark__col-title" style="margin-top:32px;">KPIs propuestos — no resultados medidos</p>
-      <div class="pd-kpi-grid" data-animate data-animate-delay="2">
-        <div class="pd-kpi-card"><span class="material-symbols-outlined">task_alt</span><strong>Éxito al agregar un destinatario</strong><span>Se medirá en el testing con 5 usuarios.</span></div>
-        <div class="pd-kpi-card"><span class="material-symbols-outlined">schedule</span><strong>Tiempo para encontrar un destinatario frecuente</strong><span>Se medirá en el testing con 5 usuarios.</span></div>
-        <div class="pd-kpi-card"><span class="material-symbols-outlined">psychology</span><strong>Comprensión del estado del crédito</strong><span>Se medirá en el testing con 5 usuarios.</span></div>
-        <div class="pd-kpi-card"><span class="material-symbols-outlined">verified_user</span><strong>Confianza al resolver un pago</strong><span>Se medirá en el testing con 5 usuarios.</span></div>
+        <p>El feedback está pendiente de recepción y análisis. La siguiente etapa contempla revisar las observaciones, realizar ajustes y preparar una versión final de diseño. Esta propuesta todavía no está validada con usuarios.</p>
       </div>
     </div>
   </section>
 
-  <!-- 18 · FUENTES PÚBLICAS -->
-  <section class="pd-section" id="fuentes">
+  <!-- 11 · ALCANCE Y LIMITACIONES -->
+  <section class="pd-section pd-section--alt" id="alcance-limitaciones">
+    <div class="container pd-section__inner pd-section__inner--wide">
+      <p class="pd-kicker"><span class="material-symbols-outlined">crop</span>11 · Alcance y limitaciones</p>
+      <h2 class="pd-heading" data-animate>Qué construimos, y qué queda fuera por ahora</h2>
+
+      <div class="pd-grid-2" style="margin-top:28px;" data-animate data-animate-delay="1">
+        <div>
+          <p class="pd-benchmark__col-title">Incluido</p>
+          <ul class="pd-list" style="margin-top:14px;">
+            <li><span class="material-symbols-outlined">check_circle</span><span>Discovery y benchmarking.</span></li>
+            <li><span class="material-symbols-outlined">check_circle</span><span>Arquitectura de información.</span></li>
+            <li><span class="material-symbols-outlined">check_circle</span><span>Flujos y diseño UX/UI responsive.</span></li>
+            <li><span class="material-symbols-outlined">check_circle</span><span>Catálogo consultivo.</span></li>
+            <li><span class="material-symbols-outlined">check_circle</span><span>Agenda propuesta.</span></li>
+            <li><span class="material-symbols-outlined">check_circle</span><span>Contacto por WhatsApp.</span></li>
+            <li><span class="material-symbols-outlined">check_circle</span><span>Convenios para empresas.</span></li>
+            <li><span class="material-symbols-outlined">check_circle</span><span>Evaluación heurística.</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="pd-benchmark__col-title">Fuera de alcance</p>
+          <ul class="pd-list" style="margin-top:14px;">
+            <li><span class="material-symbols-outlined">block</span><span>E-commerce completo.</span></li>
+            <li><span class="material-symbols-outlined">block</span><span>Carrito y pagos online.</span></li>
+            <li><span class="material-symbols-outlined">block</span><span>Inventario sincronizado.</span></li>
+            <li><span class="material-symbols-outlined">block</span><span>CRM.</span></li>
+            <li><span class="material-symbols-outlined">block</span><span>Historial de clientes.</span></li>
+            <li><span class="material-symbols-outlined">block</span><span>Automatizaciones y recordatorios.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="pd-note" style="margin-top:24px;" data-animate data-animate-delay="2">La implementación técnica de las integraciones (Google Calendar, correos automáticos) está pendiente. Las fotografías reales y algunos datos de productos todavía deben ser entregados o confirmados por el cliente — en la maqueta se utilizaron imágenes referenciales y recursos de demostración, incluidos recursos de Unsplash, que no representan fotografías reales ni inventario confirmado.</p>
+    </div>
+  </section>
+
+  <!-- 12 · VALIDACIÓN E ITERACIÓN DEL DISEÑO -->
+  <section class="pd-section" id="validacion-iteracion">
+    <div class="container pd-section__inner pd-section__inner--wide">
+      <p class="pd-kicker"><span class="material-symbols-outlined">published_with_changes</span>12 · Validación e iteración del diseño</p>
+      <h2 class="pd-heading" data-animate>De la primera propuesta a una última iteración</h2>
+      <div class="pd-evidence-row" data-animate><span class="pd-evidence-tag pd-evidence-tag--desk"><span class="material-symbols-outlined">ballot</span>Encuestas de percepción</span><span class="pd-evidence-tag pd-evidence-tag--desk"><span class="material-symbols-outlined">storefront</span>Observaciones del cliente</span><span class="pd-evidence-tag pd-evidence-tag--desk"><span class="material-symbols-outlined">rule</span>Revisión propia de la interfaz</span></div>
+      <p class="pd-lead" data-animate data-animate-delay="1">Una vez desarrollada la primera propuesta visual, realicé una instancia de revisión mediante encuestas para recoger percepciones y sugerencias sobre la experiencia diseñada.</p>
+      <p class="pd-lead" data-animate data-animate-delay="1">Aunque las respuestas no evidenciaron grandes problemas dentro del alcance definido, surgieron nuevas ideas relacionadas con funcionalidades que podrían enriquecer la experiencia de compra, como incorporar un carrito de compras y una herramienta de prueba virtual de anteojos. Estas propuestas se identificaron como oportunidades de evolución del producto, pero quedaron fuera del alcance de esta etapa.</p>
+
+      <h3 class="erredos-subtitle" data-animate>Ajustes realizados a partir del feedback</h3>
+      <p class="erredos-subtitle__text" data-animate>A partir de las observaciones del cliente y de mi propia revisión de la interfaz, realicé una última iteración de la maqueta, priorizando la visibilidad de los servicios y la consistencia visual.</p>
+      <div class="erredos-adjusts" data-animate data-animate-delay="1">
+        <article class="erredos-adjust">
+          <div class="erredos-adjust__top"><span class="erredos-adjust__icon material-symbols-outlined">campaign</span><span class="erredos-adjust__num">01</span></div>
+          <h4>Mayor visibilidad de las promociones</h4>
+          <p>Se reorganizó la jerarquía del contenido para posicionar las promociones en una zona más visible de la página de inicio, facilitando su descubrimiento desde el primer contacto.</p>
+        </article>
+        <article class="erredos-adjust">
+          <div class="erredos-adjust__top"><span class="erredos-adjust__icon material-symbols-outlined">visibility</span><span class="erredos-adjust__num">02</span></div>
+          <h4>Mayor protagonismo de la atención visual</h4>
+          <p>Se reforzó la presencia de los servicios de atención visual, destacándolos como uno de los principales puntos de contacto entre la óptica y sus potenciales clientes.</p>
+        </article>
+        <article class="erredos-adjust">
+          <div class="erredos-adjust__top"><span class="erredos-adjust__icon material-symbols-outlined">event_available</span><span class="erredos-adjust__num">03</span></div>
+          <h4>Priorización de la agenda de atención</h4>
+          <p>Se aumentó la visibilidad de la opción de agendamiento para facilitar el acceso a la reserva de una atención y reducir los pasos necesarios para encontrar esta funcionalidad.</p>
+        </article>
+        <article class="erredos-adjust">
+          <div class="erredos-adjust__top"><span class="erredos-adjust__icon material-symbols-outlined">touch_app</span><span class="erredos-adjust__num">04</span></div>
+          <h4>Consistencia en los elementos de interacción</h4>
+          <p>Durante mi revisión de la interfaz detecté inconsistencias en el uso de botones: algunos incorporaban iconografía y otros no, sin seguir un criterio visual uniforme. Se ajustaron estos elementos para mantener mayor coherencia y facilitar el reconocimiento de las acciones disponibles.</p>
+        </article>
+        <article class="erredos-adjust">
+          <div class="erredos-adjust__top"><span class="erredos-adjust__icon material-symbols-outlined">share</span><span class="erredos-adjust__num">05</span></div>
+          <h4>Incorporación de redes sociales</h4>
+          <p>Se agregaron accesos a las redes sociales de la óptica en el footer, permitiendo a los usuarios conocer sus otros canales digitales y mantener un vínculo con la marca.</p>
+        </article>
+      </div>
+
+      <h3 class="erredos-subtitle" data-animate>Oportunidades identificadas para futuras mejoras</h3>
+      <p class="erredos-subtitle__text" data-animate>Las encuestas también permitieron recoger ideas que exceden el alcance de la solución actual:</p>
+      <div class="erredos-opps" data-animate data-animate-delay="1">
+        <article class="erredos-opp">
+          <span class="erredos-opp__icon material-symbols-outlined">shopping_cart</span>
+          <div><span class="pd-evidence-tag pd-evidence-tag--oportunidad">Fuera de alcance</span><h4>Carrito de compras</h4><p>Incorporación de un carrito de compras para facilitar la adquisición de productos.</p></div>
+        </article>
+        <article class="erredos-opp">
+          <span class="erredos-opp__icon material-symbols-outlined">view_in_ar</span>
+          <div><span class="pd-evidence-tag pd-evidence-tag--oportunidad">Fuera de alcance</span><h4>Prueba virtual de anteojos</h4><p>Implementación de una función de prueba virtual de anteojos.</p></div>
+        </article>
+      </div>
+      <p class="pd-note" style="margin-top:16px;" data-animate>Estas propuestas quedan como oportunidades para futuras etapas de evolución del producto, sujetas a evaluación de factibilidad y prioridades del negocio.</p>
+
+      <h3 class="erredos-subtitle" data-animate>Resultado de la iteración</h3>
+      <div class="erredos-result" data-animate>
+        <p>La última iteración permitió ajustar la jerarquía de contenidos, reforzar los principales servicios de la óptica y mejorar la consistencia de los elementos de interacción.</p>
+        <p>El resultado fue una propuesta más alineada con las prioridades comerciales del cliente y orientada a facilitar el acceso a la información, los servicios y los canales de contacto de Óptica Erredos.</p>
+      </div>
+
+      <!-- Maqueta final (versión iterada): sitio Astro compilado, copiado en /maqueta-erredos-final/ -->
+      <div class="erredos-maqueta erredos-maqueta--final" data-animate>
+        <div class="erredos-maqueta__head">
+          <div>
+            <p class="erredos-maqueta__title">Maqueta final en código</p>
+            <p class="erredos-maqueta__sub">Última iteración, con los ajustes descritos arriba. Navegable en sus 60 páginas.</p>
+          </div>
+          <div class="erredos-maqueta__tools">
+            <div class="erredos-maqueta__toggle" role="group" aria-label="Tamaño de vista previa">
+              <button type="button" class="is-active" data-maqueta-size="desktop" aria-pressed="true"><span class="material-symbols-outlined">desktop_windows</span>Escritorio</button>
+              <button type="button" data-maqueta-size="mobile" aria-pressed="false"><span class="material-symbols-outlined">smartphone</span>Móvil</button>
+            </div>
+            <a class="btn btn--ghost btn--sm" href="../maqueta-erredos-final/index.html" target="_blank" rel="noopener"><span class="material-symbols-outlined">open_in_new</span>Abrir en pantalla completa</a>
+          </div>
+        </div>
+        <div class="pd-figma-embed__frame erredos-maqueta__frame" data-maqueta-frame>
+          <div class="pd-figma-embed__frame-bar">
+            <span class="pd-figma-embed__dot"></span><span class="pd-figma-embed__dot"></span><span class="pd-figma-embed__dot"></span>
+            <span class="erredos-maqueta__url">Óptica Erredos · versión final</span>
+          </div>
+          <iframe src="../maqueta-erredos-final/index.html" title="Maqueta final del sitio de Óptica Erredos" loading="lazy"></iframe>
+        </div>
+        <ul class="erredos-maqueta__notes">
+          <li><span class="material-symbols-outlined">info</span><span>Sigue siendo un prototipo: los formularios y la agenda no envían ni guardan nada, y catálogo, precios y fotografías son provisionales.</span></li>
+        </ul>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · ANTES Y DESPUÉS -->
+  <section class="pd-section pd-section--alt" id="antes-despues">
+    <div class="container pd-section__inner pd-section__inner--wide">
+      <p class="pd-kicker"><span class="material-symbols-outlined">compare</span>13 · Antes y después</p>
+      <h2 class="pd-heading" data-animate>Del sitio actual a la nueva propuesta</h2>
+      <p class="pd-lead" data-animate data-animate-delay="1">Una comparación entre algunas páginas del sitio que Óptica Erredos tiene hoy en línea y la maqueta final construida en este proyecto, la cual aún no se implementa. Más allá de cambios simplemente visuales, la nueva propuesta se apoya en cuatro mejoras de fondo:</p>
+
+      <div class="erredos-improvements" data-animate data-animate-delay="2">
+        <article class="erredos-adjust">
+          <div class="erredos-adjust__top"><span class="erredos-adjust__icon material-symbols-outlined">account_tree</span><span class="erredos-adjust__num">01</span></div>
+          <h4>Orden jerárquico</h4>
+          <p>Una nueva arquitectura de información ordena el contenido según las prioridades del negocio y lo que las personas buscan primero.</p>
+        </article>
+        <article class="erredos-adjust">
+          <div class="erredos-adjust__top"><span class="erredos-adjust__icon material-symbols-outlined">palette</span><span class="erredos-adjust__num">02</span></div>
+          <h4>Concepto visual</h4>
+          <p>Una identidad digital propia, construida a partir del local físico: logotipo vectorizado, paleta y tipografía consistentes en todo el sitio.</p>
+        </article>
+        <article class="erredos-adjust">
+          <div class="erredos-adjust__top"><span class="erredos-adjust__icon material-symbols-outlined">smartphone</span><span class="erredos-adjust__num">03</span></div>
+          <h4>Del móvil al escritorio</h4>
+          <p>El diseño se pensó primero para el celular y luego se adaptó a escritorio, considerando que la mayoría de las personas entraría al sitio desde su teléfono.</p>
+        </article>
+        <article class="erredos-adjust">
+          <div class="erredos-adjust__top"><span class="erredos-adjust__icon material-symbols-outlined">add_circle</span><span class="erredos-adjust__num">04</span></div>
+          <h4>Nuevas funcionalidades</h4>
+          <p>Agenda de atención visual, convenios para empresas, catálogo para explorar productos y consultas directas por WhatsApp.</p>
+        </article>
+      </div>
+
+      <p class="erredos-subtitle__text" style="margin-top:36px;" data-animate>A continuación, tres páginas principales en escritorio y móvil.</p>
+      <div class="erredos-compares" data-animate data-animate-delay="2">
+        <div class="erredos-compare">
+          <h3 class="erredos-compare__title">Inicio <span>· en el sitio actual: Home</span></h3>
+          <div class="erredos-compare__grid">
+            <figure class="erredos-compare__side">
+              <span class="erredos-compare__tag erredos-compare__tag--before">Antes</span>
+              <div class="erredos-compare__stage">
+                <div class="erredos-compare__desk erredos-compare__desk--before"><img src="../assets/img/erredos/antes-home-web.webp" alt="Página Home del sitio actual de Óptica Erredos en escritorio: carrusel con fondo oscuro y catálogo destacado" loading="lazy"></div>
+                <div class="erredos-compare__phone erredos-compare__phone--before"><img src="../assets/img/erredos/antes-home-movil.webp" alt="Página Home del sitio actual de Óptica Erredos en móvil" loading="lazy"></div>
+              </div>
+            </figure>
+            <figure class="erredos-compare__side">
+              <span class="erredos-compare__tag erredos-compare__tag--after">Después</span>
+              <div class="erredos-compare__stage">
+                <div class="erredos-compare__desk"><img src="../assets/img/erredos/despues-inicio-web.webp" alt="Inicio de la maqueta final en escritorio" loading="lazy" width="2880" height="1800"></div>
+                <div class="erredos-compare__phone"><img src="../assets/img/erredos/pantalla-movil-inicio.webp" alt="Inicio de la maqueta final en móvil" loading="lazy" width="780" height="1688"></div>
+              </div>
+            </figure>
+          </div>
+        </div>
+
+        <div class="erredos-compare">
+          <h3 class="erredos-compare__title">Quiénes somos <span>· en el sitio actual: Nosotros</span></h3>
+          <div class="erredos-compare__grid">
+            <figure class="erredos-compare__side">
+              <span class="erredos-compare__tag erredos-compare__tag--before">Antes</span>
+              <div class="erredos-compare__stage">
+                <div class="erredos-compare__desk erredos-compare__desk--before"><img src="../assets/img/erredos/antes-nosotros-web.webp" alt="Página Nosotros del sitio actual de Óptica Erredos en escritorio" loading="lazy"></div>
+                <div class="erredos-compare__phone erredos-compare__phone--before"><img src="../assets/img/erredos/antes-nosotros-movil.webp" alt="Página Nosotros del sitio actual de Óptica Erredos en móvil" loading="lazy"></div>
+              </div>
+            </figure>
+            <figure class="erredos-compare__side">
+              <span class="erredos-compare__tag erredos-compare__tag--after">Después</span>
+              <div class="erredos-compare__stage">
+                <div class="erredos-compare__desk"><img src="../assets/img/erredos/despues-nosotros-web.webp" alt="Quiénes somos de la maqueta final en escritorio" loading="lazy" width="2880" height="1800"></div>
+                <div class="erredos-compare__phone"><img src="../assets/img/erredos/pantalla-movil-nosotros.webp" alt="Quiénes somos de la maqueta final en móvil" loading="lazy" width="780" height="1688"></div>
+              </div>
+            </figure>
+          </div>
+        </div>
+
+        <div class="erredos-compare">
+          <h3 class="erredos-compare__title">Productos <span>· en el sitio actual: Tienda</span></h3>
+          <div class="erredos-compare__grid">
+            <figure class="erredos-compare__side">
+              <span class="erredos-compare__tag erredos-compare__tag--before">Antes</span>
+              <div class="erredos-compare__stage">
+                <div class="erredos-compare__desk erredos-compare__desk--before"><img src="../assets/img/erredos/antes-tienda-web.webp" alt="Página Tienda del sitio actual de Óptica Erredos en escritorio: filtros y tarjetas de producto" loading="lazy"></div>
+                <div class="erredos-compare__phone erredos-compare__phone--before"><img src="../assets/img/erredos/antes-tienda-movil.webp" alt="Página Tienda del sitio actual de Óptica Erredos en móvil" loading="lazy"></div>
+              </div>
+            </figure>
+            <figure class="erredos-compare__side">
+              <span class="erredos-compare__tag erredos-compare__tag--after">Después</span>
+              <div class="erredos-compare__stage">
+                <div class="erredos-compare__desk"><img src="../assets/img/erredos/despues-productos-web.webp" alt="Productos de la maqueta final en escritorio" loading="lazy" width="2880" height="1800"></div>
+                <div class="erredos-compare__phone"><img src="../assets/img/erredos/despues-productos-movil.webp" alt="Productos de la maqueta final en móvil" loading="lazy" width="780" height="1688"></div>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subsección: nuevas funciones de la maqueta final -->
+      <h3 class="erredos-subtitle erredos-subtitle--lg" data-animate>Nuevas funciones</h3>
+      <p class="erredos-subtitle__text" data-animate>Funcionalidades que el sitio actual no tenía y que se incorporaron en la nueva propuesta.</p>
+      <div class="erredos-features" data-animate data-animate-delay="1">
+        <article class="erredos-feature">
+          <div class="erredos-feature__text">
+            <span class="erredos-adjust__icon material-symbols-outlined">event_available</span>
+            <h4>Agenda de atención visual</h4>
+            <p>Reserva en línea en dos pasos: la persona elige un día y una hora disponibles y luego completa sus datos, sin depender de una llamada.</p>
+          </div>
+          <div class="erredos-compare__stage">
+            <div class="erredos-compare__desk"><img src="../assets/img/erredos/funcion-agenda-web.webp" alt="Agenda de atención visual en escritorio" loading="lazy" width="2880" height="1800"></div>
+            <div class="erredos-compare__phone"><img src="../assets/img/erredos/funcion-agenda-movil.webp" alt="Agenda de atención visual en móvil" loading="lazy" width="780" height="1688"></div>
+          </div>
+        </article>
+        <article class="erredos-feature">
+          <div class="erredos-feature__text">
+            <span class="erredos-adjust__icon material-symbols-outlined">handshake</span>
+            <h4>Convenios para empresas</h4>
+            <p>Una página dedicada a empresas, sindicatos e instituciones, con acceso directo para solicitar información sobre convenios y operativos ópticos.</p>
+          </div>
+          <div class="erredos-compare__stage">
+            <div class="erredos-compare__desk"><img src="../assets/img/erredos/funcion-convenios-web.webp" alt="Convenios para empresas en escritorio" loading="lazy" width="2880" height="1800"></div>
+            <div class="erredos-compare__phone"><img src="../assets/img/erredos/funcion-convenios-movil.webp" alt="Convenios para empresas en móvil" loading="lazy" width="780" height="1688"></div>
+          </div>
+        </article>
+        <article class="erredos-feature">
+          <div class="erredos-feature__text">
+            <span class="erredos-adjust__icon material-symbols-outlined">visibility</span>
+            <h4>Ficha de producto</h4>
+            <p>Cada producto tiene su propia ficha con fotos, precio, colores y características, y un botón para consultar por WhatsApp con el modelo y el color ya incluidos en el mensaje.</p>
+          </div>
+          <div class="erredos-compare__stage">
+            <div class="erredos-compare__desk"><img src="../assets/img/erredos/funcion-producto-web.webp" alt="Ficha de producto en escritorio" loading="lazy" width="2880" height="1800"></div>
+            <div class="erredos-compare__phone"><img src="../assets/img/erredos/funcion-producto-movil.webp" alt="Ficha de producto en móvil" loading="lazy" width="780" height="1688"></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 · REFLEXIÓN FINAL -->
+  <section class="pd-section" id="reflexion-final">
     <div class="container pd-section__inner">
-      <p class="pd-kicker"><span class="material-symbols-outlined">link</span>18 · Fuentes públicas principales</p>
-      <h2 class="pd-heading" data-animate>De dónde sale la información de este case</h2>
-      <ul class="pd-list pd-list--compact" data-animate data-animate-delay="1">
-        <li><span class="material-symbols-outlined">language</span><span><strong>Tapp — sitio oficial.</strong> Producto, propuesta y funcionalidades. <a href="https://www.tapp.cl/" target="_blank" rel="noopener noreferrer">tapp.cl</a></span></li>
-        <li><span class="material-symbols-outlined">language</span><span><strong>Tapp — Funcionalidades.</strong> Transferencias, pagos, crédito y características. <a href="https://www.tapp.cl/funcionalidades" target="_blank" rel="noopener noreferrer">tapp.cl/funcionalidades</a></span></li>
-        <li><span class="material-symbols-outlined">language</span><span><strong>Tapp — Tarifas y límites.</strong> Límites actuales de transferencias y otros movimientos. <a href="https://www.tapp.cl/tarifas-y-limites" target="_blank" rel="noopener noreferrer">tapp.cl/tarifas-y-limites</a></span></li>
-        <li><span class="material-symbols-outlined">language</span><span><strong>Tapp — Ayuda.</strong> Canales de soporte. <a href="https://www.tapp.cl/ayuda" target="_blank" rel="noopener noreferrer">tapp.cl/ayuda</a></span></li>
-        <li><span class="material-symbols-outlined">android</span><span><strong>Tapp — Google Play.</strong> Descripción, calificación y reseñas públicas. <a href="https://play.google.com/store/apps/details?id=cl.tapp" target="_blank" rel="noopener noreferrer">play.google.com</a></span></li>
-        <li><span class="material-symbols-outlined">account_balance</span><span><strong>Caja Los Andes — Tapp.</strong> Crédito Caja Los Andes asociado a Tapp. <a href="https://www.cajalosandes.cl/tapp" target="_blank" rel="noopener noreferrer">cajalosandes.cl/tapp</a></span></li>
-        <li><span class="material-symbols-outlined">android</span><span><strong>Caja Los Andes — App.</strong> Funcionalidades actuales, incluido estado/cuotas de crédito. <a href="https://play.google.com/store/apps/details?id=cajalosandes.cla" target="_blank" rel="noopener noreferrer">play.google.com</a></span></li>
-        <li><span class="material-symbols-outlined">description</span><span><strong>Caja Los Andes — Crédito Social.</strong> Características, cuotas y descuento por planilla. <a href="https://web.cajalosandes.cl/qa-pwp-pensionado/creditos/credito-social" target="_blank" rel="noopener noreferrer">cajalosandes.cl</a></span></li>
-        <li><span class="material-symbols-outlined">description</span><span><strong>Caja Los Andes — Medios de pago.</strong> Qué ocurre cuando no se realiza el descuento y alternativas de pago. <a href="https://pensionados.cajalosandes.cl/creditos/medios-de-pago" target="_blank" rel="noopener noreferrer">pensionados.cajalosandes.cl</a></span></li>
-        <li><span class="material-symbols-outlined">language</span><span><strong>Santander — App.</strong> Transferencias, QR/copiar-pegar y pago de créditos.</span></li>
-        <li><span class="material-symbols-outlined">language</span><span><strong>Bci — App.</strong> Transferencias, destinatarios y pagos. <a href="https://www.bci.cl/personas/app-bci" target="_blank" rel="noopener noreferrer">bci.cl/personas/app-bci</a></span></li>
-        <li><span class="material-symbols-outlined">language</span><span><strong>Bci — Pago cuota crédito.</strong> Flujo oficial de pago de crédito. <a href="https://www.bci.cl/hazlo-en-linea-sucursales/paso-a-paso/pagar-una-cuota-de-tu-credito-de-consumo-app" target="_blank" rel="noopener noreferrer">bci.cl</a></span></li>
-      </ul>
-      <p class="pd-note">La paleta visual usada en esta página es una aproximación personal inspirada en capturas reales de Tapp — no corresponde a tokens oficiales de su Design System.</p>
+      <p class="pd-kicker"><span class="material-symbols-outlined">menu_book</span>14 · Reflexión final</p>
+      <blockquote class="pd-quote" data-animate>Diseñar una solución digital para un negocio local implica mucho más que construir una interfaz.<span>Idea central</span></blockquote>
+      <p class="pd-lead" data-animate data-animate-delay="1">Fue necesario entender su operación, identificar oportunidades comerciales y proponer funcionalidades que pudieran integrarse de manera coherente a su realidad.</p>
+      <p class="pd-lead" data-animate data-animate-delay="2">Una de las decisiones más relevantes fue optar por un catálogo consultivo en lugar de un e-commerce completo, combinando exploración digital con asesoría personalizada. También fue importante conectar la agenda con las necesidades operativas del equipo, y dar visibilidad a servicios que antes dependían principalmente del contacto presencial.</p>
+      <p class="pd-lead" data-animate data-animate-delay="3">El proyecto se cerró en esta primera etapa y hoy está pendiente de implementación. Se espera continuar con una segunda etapa que permita seguir mejorando la experiencia e incorporar las tecnologías y funcionalidades que, por presupuesto, quedaron fuera del alcance de esta fase, como el carrito de compras, la prueba virtual de anteojos o las integraciones con Google Calendar y correos automáticos.</p>
     </div>
   </section>
 
@@ -637,6 +859,27 @@
 </footer>
 
 <script src="../js/script.js"></script>
+<script>
+  /* Alterna la vista previa de cada maqueta entre escritorio y móvil */
+  (function () {
+    document.querySelectorAll('.erredos-maqueta').forEach(function (box) {
+      var frame = box.querySelector('[data-maqueta-frame]');
+      var btns = box.querySelectorAll('[data-maqueta-size]');
+      if (!frame) return;
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var mobile = b.getAttribute('data-maqueta-size') === 'mobile';
+          frame.classList.toggle('is-mobile', mobile);
+          btns.forEach(function (x) {
+            var on = x === b;
+            x.classList.toggle('is-active', on);
+            x.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        });
+      });
+    });
+  })();
+</script>
 
 </body>
 </html>

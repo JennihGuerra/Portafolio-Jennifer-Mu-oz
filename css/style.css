@@ -245,6 +245,8 @@ section { padding-block: var(--section-py); }
   object-fit: cover;
 }
 .logo__name { font-size: 15px; letter-spacing: 0.01em; }
+.logo { flex-shrink: 0; }
+.nav__link { white-space: nowrap; }
 
 .nav__list {
   display: flex;
@@ -699,6 +701,23 @@ section { padding-block: var(--section-py); }
   gap: 28px;
 }
 
+/* Tarjeta destacada a todo el ancho (Vibra): imagen a la izquierda y
+   texto a la derecha en escritorio; en pantallas chicas vuelve a apilarse
+   como las demás (ver bloque responsive). */
+.projects__grid .project-card--wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+}
+.projects__grid .project-card--wide .project-card__media { height: 100%; min-height: 300px; }
+.projects__grid .project-card--wide .project-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 36px;
+}
+
 .project-card {
   display: block;
   background: var(--color-surface);
@@ -746,7 +765,7 @@ section { padding-block: var(--section-py); }
 .project-card:hover .project-card__media--img img { transform: scale(1.05); }
 
 .project-card__media--1 { background: linear-gradient(135deg, #F27457, #F2884B); }
-.project-card__media--2 { background: linear-gradient(135deg, #2E0047, #6a2f8a); }
+.project-card__media--2 { background: linear-gradient(135deg, #05596A, #0C7A8F); }
 .project-card__media--3 { background: linear-gradient(135deg, #F26666, #F27457); }
 .project-card__media--4 { background: linear-gradient(135deg, #F2884B, #F2C14E); }
 
@@ -771,6 +790,20 @@ section { padding-block: var(--section-py); }
   height: 100%;
 }
 .project-card__media--1.project-card__media--img img { object-fit: contain; }
+
+/* Tarjeta de Óptica Erredos (proyecto-2): mismo criterio que Vibra — es un
+   logotipo, no una captura de pantalla, así que no admite "cover" (recortaría
+   letras según el ancho de la tarjeta). Fondo blanco porque el archivo del
+   logo ya trae ese fondo incorporado (ver css/proyecto-2-theme.css). */
+.project-card__media--2.project-card__media--img { background: #fff; }
+.project-card__media--2.project-card__media--img picture,
+.project-card__media--2.project-card__media--img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.project-card__media--2.project-card__media--img img { object-fit: contain; padding: 18px; }
 
 .project-card__body { padding: 26px; }
 .project-card__tags { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -1354,23 +1387,17 @@ section { padding-block: var(--section-py); }
 section[id] { scroll-margin-top: 90px; }
 
 /* ---------- 15. RESPONSIVE ---------- */
-@media (max-width: 1080px) {
-  .process__list { grid-template-columns: repeat(3, 1fr); }
-  .skills__grid { grid-template-columns: repeat(2, 1fr); }
+/* Header: el menú horizontal necesita ~1180px con el nombre visible.
+   1) <=1180px: se oculta el nombre (queda solo el logo) y se compactan
+      los enlaces, para que nada se superponga ni pase a doble fila.
+   2) <=1000px: el menú pasa a panel lateral con botón hamburguesa. */
+@media (max-width: 1180px) {
+  .logo__name { display: none; }
+  .nav__link { padding: 9px 11px; }
+  .nav__link.is-active::after { left: 11px; right: 11px; }
 }
 
-@media (max-width: 960px) {
-  .hero__inner { grid-template-columns: 1fr; }
-  .hero__visual { height: 340px; order: -1; }
-  .hero__title { max-width: 100%; }
-  .about__inner { grid-template-columns: 1fr; }
-  .about__visual { max-width: 280px; margin-inline: auto; }
-  .contact__inner { grid-template-columns: 1fr; }
-  .projects__grid { grid-template-columns: 1fr; }
-  .recommendations__grid { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   .nav {
     position: fixed;
     top: 76px; right: 0; bottom: 0;
@@ -1390,6 +1417,27 @@ section[id] { scroll-margin-top: 90px; }
   .nav__link.is-active { background: var(--color-bg-alt); }
   .menu-toggle { display: grid; }
   .header__cta { display: none; }
+}
+
+@media (max-width: 1080px) {
+  .process__list { grid-template-columns: repeat(3, 1fr); }
+  .skills__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 960px) {
+  .hero__inner { grid-template-columns: 1fr; }
+  .hero__visual { height: 340px; order: -1; }
+  .hero__title { max-width: 100%; }
+  .about__inner { grid-template-columns: 1fr; }
+  .about__visual { max-width: 280px; margin-inline: auto; }
+  .contact__inner { grid-template-columns: 1fr; }
+  .projects__grid { grid-template-columns: 1fr; }
+  .projects__grid .project-card--wide { display: block; }
+  .projects__grid .project-card--wide .project-card__media { height: 190px; min-height: 0; }
+  .recommendations__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 860px) {
   .process__list { grid-template-columns: 1fr 1fr; }
   .about__facts { grid-template-columns: 1fr; }
 }
